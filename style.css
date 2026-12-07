@@ -15,3 +15,8 @@
 .greeting-panel p{line-height:1.85;white-space:pre-wrap;margin:0 0 1em}
 .greeting-panel p:last-child{margin-bottom:0}.greeting-pending{color:#625b54;text-align:center;padding:24px 0}
 #greetingSignature{text-align:right;font-weight:800;margin-top:24px}
+
+/* 브라우저 이용 안내 V8 */
+.browser-guide{margin:18px 0 16px;padding:14px;background:#fff1be;color:#69450e;border:1px solid #d4a52f;border-radius:9px;font-size:13px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.browser-guide h2{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:900;margin:0 0 8px;color:#69450e}.browser-guide h2 span{font-size:20px;line-height:1}.browser-guide p{margin:6px 0}.browser-guide .browser-guide-foot{border-top:1px solid #e5d29a;padding-top:9px;margin-top:10px;font-size:12px}.browser-guide ul{margin:0;padding-left:19px}.browser-guide li+li{margin-top:5px}
+#browserDialog{color:#292438;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.browser-popup-head{text-align:center}.browser-popup-head span{font-size:36px;color:#926116}.browser-popup-head h2{font-size:21px;line-height:1.4;margin:3px 0 14px}#browserDialog p{font-size:14px}.browser-options{border:1px solid #d6cbb4;background:#fffdf5;padding:12px;border-radius:8px}.browser-options div+div{border-top:1px solid #ded4c0;padding-top:10px;margin-top:10px}.browser-options p{margin:2px 0;color:#625b54}.browser-popup-caution{color:#8a2525;font-weight:750}#browserDialog label{display:block;font-weight:800;font-size:13px;margin:8px 0}#browserAddress{display:block;width:100%;padding:9px;border:1px solid #a99d89;background:#fff;margin:0 0 9px;font-size:16px;color:#292438}#browserCopyStatus{min-height:1em;margin:8px 0}#browserDialog .hint{font-size:12px}
