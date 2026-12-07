@@ -14,7 +14,14 @@ window.FESTIVAL = {
   },
   mapImage: '', // 배치도 파일을 업로드하고 파일명 입력
   notice: ['동아리별 소개글과 뮤지컬 참여 학급 및 작품명은 추후 공개됩니다.'],
-  stage: [], // 예: {time:'13:00',title:'공연팀',description:'공연 소개',location:'대강당'}
+  // 동아리 한마당 공연 소개: description에 소개글을 입력하세요. 밴드 소개는 아래 programs의 해당 팀 description을 수정하세요.
+  stage: [
+    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:''},
+    {name:'건강체력 5꽉', genre:'포징', icon:'dumbbell', color:'#FF9845', description:''},
+    {name:'Axis Girls', genre:'댄스', icon:'footprints', color:'#FF8BC1', description:''},
+    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:''},
+    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:''}
+  ],
   programs: [
     {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "", "location": "", "time": "", "description": ""},
     {"id": "book", "name": "백합동인(교지편집부)", "type": "부스", "icon": "book", "color": "#F2C400", "code": "HANUL26-6826de16f344d5be3fbfb2c4", "title": "", "location": "", "time": "", "description": ""},
@@ -26,7 +33,7 @@ window.FESTIVAL = {
     {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "", "location": "", "time": "", "description": ""},
     {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "", "location": "", "time": "", "description": ""},
     {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "", "location": "", "time": "", "description": ""},
-    {"id": "internationalband", "name": "유학생 밴드부", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
+    {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
     {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
     {"id": "musical1", "name": "뮤지컬 ①", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "예감실", "time": "13:10 – 13:25", "description": ""},
     {"id": "musical2", "name": "뮤지컬 ②", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "예감실", "time": "13:35 – 13:50", "description": ""},
