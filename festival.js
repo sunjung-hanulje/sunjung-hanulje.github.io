@@ -1,9 +1,19 @@
 /* 내용 수정용 파일. id와 code는 QR 및 저장 기록과 연결되므로 행사 중 변경하지 마세요. */
 window.FESTIVAL = {
   threshold: 7,
-  schedule: [], // 예: {time:'09:00', title:'개회식', location:'대강당'}
+  // 인사말 확정 후 message에 전문을, signature에 직함 및 성함을 입력하세요.
+  greeting: {message: '', signature: ''},
+  schedule: {
+    attendance:'08:30', lunch:'12:00 – 13:00', dismissal:'15:10',
+    morning:{'1':'10:30 – 12:00','2':'08:50 – 12:00'},
+    afternoon:{'1':'13:00 – 15:00','2':'13:00 – 13:30'},
+    stage:{'1':'08:50 – 10:20','2':'13:30 – 15:00'}, band:'11:10 – 12:00',
+    musicalTimes:['13:10 – 13:25','13:35 – 13:50','14:00 – 14:15'], musicalCounts:{'1':3,'2':1},
+    selectionText:'원하는 프로그램을 자유롭게 선택하여 참여하세요.',
+    stageOrder:[{name:'방송부 영상 상영'},{name:'교장선생님 개최사',grade1Only:true},{name:'건강체력 5꽉 (포징)'},{name:'Axis Girls (댄스)'},{name:'NS (댄스)'},{name:'학생회 이벤트',event:true},{name:'다락 (연극)'}]
+  },
   mapImage: '', // 배치도 파일을 업로드하고 파일명 입력
-  notice: ['축제 세부 일정과 프로그램은 확정 후 공개됩니다.'],
+  notice: ['동아리별 소개글과 뮤지컬 참여 학급 및 작품명은 추후 공개됩니다.'],
   stage: [], // 예: {time:'13:00',title:'공연팀',description:'공연 소개',location:'대강당'}
   programs: [
     {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "", "location": "", "time": "", "description": ""},
@@ -16,9 +26,10 @@ window.FESTIVAL = {
     {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "", "location": "", "time": "", "description": ""},
     {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "", "location": "", "time": "", "description": ""},
     {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "", "location": "", "time": "", "description": ""},
-    {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "", "time": "", "description": ""},
-    {"id": "musical1", "name": "뮤지컬 ①", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "", "time": "", "description": ""},
-    {"id": "musical2", "name": "뮤지컬 ②", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "", "time": "", "description": ""},
-    {"id": "musical3", "name": "뮤지컬 ③", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "", "location": "", "time": "", "description": ""}
+    {"id": "internationalband", "name": "유학생 밴드부", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
+    {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
+    {"id": "musical1", "name": "뮤지컬 ①", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "예감실", "time": "13:10 – 13:25", "description": ""},
+    {"id": "musical2", "name": "뮤지컬 ②", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "예감실", "time": "13:35 – 13:50", "description": ""},
+    {"id": "musical3", "name": "뮤지컬 ③", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "", "location": "예감실", "time": "14:00 – 14:15", "description": ""}
   ]
 };
