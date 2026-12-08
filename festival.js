@@ -21,8 +21,8 @@ window.FESTIVAL = {
   // 동아리 한마당 공연 소개: description에 소개글을 입력하세요. 밴드 소개는 아래 programs의 해당 팀 description을 수정하세요.
   stage: [
     {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:''},
-    {name:'건강체력 5꽉', genre:'포징', icon:'dumbbell', color:'#FF9845', description:''},
-    {name:'Axis Girls', genre:'댄스', icon:'footprints', color:'#FF8BC1', description:''},
+    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:''},
+    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:''},
     {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:''},
     {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:''}
   ],
