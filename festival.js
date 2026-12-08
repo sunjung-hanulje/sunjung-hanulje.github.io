@@ -20,11 +20,11 @@ window.FESTIVAL = {
   notice: ['동아리별 상세 소개글과 뮤지컬 작품명은 추후 공개됩니다.'],
   // 동아리 한마당 공연 소개: description에 소개글을 입력하세요. 밴드 소개는 아래 programs의 해당 팀 description을 수정하세요.
   stage: [
-    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:''},
-    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:''},
-    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:''},
-    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:''},
-    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:''}
+    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:'한울제 오프닝 영상 상영'},
+    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:'개인 및 단체 보디빌딩 포징 공연'},
+    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:'대중음악에 맞춘 댄스 공연'},
+    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:'댄스 공연'},
+    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:'창작극 「너의 마음을 열고 싶어」 공연'}
   ],
   programs: [
     {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "철봉 밴드 걸기, 팔씨름, 악력·배근력 측정", "location": "1층 가우스실", "time": "", "description": ""},
@@ -37,8 +37,8 @@ window.FESTIVAL = {
     {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "환경 보호 주제 사격 및 병뚜껑 컬링", "location": "4층 2-5", "time": "", "description": ""},
     {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "인물 찾기 게임 및 교내 장소 사진 퀴즈", "location": "3층 1-7", "time": "", "description": ""},
     {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "일본 전통 놀이, 유카타 착용, 소원 쓰기", "location": "3층 1-9", "time": "", "description": ""},
-    {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
-    {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
+    {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "「천체관측」, 「붉은 노을」 밴드 공연"},
+    {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "국내외 대중음악 및 연주곡 밴드 공연"},
     {"id": "musical1", "name": "뮤지컬 ① (1학년 12반)", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "충정회관 예감실", "time": "13:10 – 13:25", "description": ""},
     {"id": "musical2", "name": "뮤지컬 ② (1학년 13반)", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "충정회관 예감실", "time": "13:35 – 13:50", "description": ""},
     {"id": "musical3", "name": "뮤지컬 ③ (1학년 8반)", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "", "location": "충정회관 예감실", "time": "14:00 – 14:15", "description": ""}
