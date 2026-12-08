@@ -5,9 +5,25 @@ function icon(k){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 function panel(parent,title,body){const d=el('div','panel');if(title)d.append(el('h2','',title));d.append(el('p','',body));parent.append(d);}
 let stamps={},ok=true;
+// V23: 카드의 방문 상태는 도장판과 동일한 스탬프 기록에서만 결정합니다.
+function setupVisitCard(card,label,p){
+ card.dataset.visitId=p.id;
+ card.style.setProperty('--visit-color',p.color);
+ const rgb=p.color.slice(1).match(/../g).map(h=>parseInt(h,16));
+ const pastel=rgb.map((v,i)=>Math.round(v*.25+[255,253,245][i]*.75));
+ card.style.setProperty('--visit-bg',`rgb(${pastel.join(',')})`);
+ const mark=el('span','program-visit-badge','✓ 방문 완료');mark.hidden=true;label.append(mark);
+ syncVisitCard(card);
+}
+function syncVisitCard(card){
+ const done=Object.hasOwn(stamps,card.dataset.visitId);
+ card.classList.toggle('program-visited',done);
+ card.querySelector('.program-visit-badge').hidden=!done;
+}
+function updateProgramVisits(){document.querySelectorAll('[data-visit-id]').forEach(syncVisitCard);}
 function read(){try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');stamps=Object.fromEntries(P.filter(p=>data&&typeof data[p.id]==='string').map(p=>[p.id,data[p.id]]));localStorage.setItem(KEY,JSON.stringify(stamps));ok=true;}catch{ok=false;}}
-function render(){const n=Object.keys(stamps).length;$('topCount').textContent=`${n}/${P.length}`;$('count').textContent=`${n} / ${P.length}`;$('barFill').style.width=`${Math.min(100,n/cfg.threshold*100)}%`;document.querySelector('.bar').setAttribute('aria-valuemax',cfg.threshold);document.querySelector('.bar').setAttribute('aria-valuenow',Math.min(n,cfg.threshold));$('status').textContent=n>=cfg.threshold?'✓ 출석 인정 조건 충족! 동아리 담당 선생님께 보여 주세요.':`출석 인정까지 ${cfg.threshold-n}개의 스탬프가 더 필요해요!`;document.querySelector('.progress').classList.toggle('complete',n>=cfg.threshold);$('stampGrid').replaceChildren();for(const p of P){const a=Object.hasOwn(stamps,p.id),d=el('div','stamp'+(a?' done':'')),c=el('div','circle');d.style.setProperty('--color',p.color);c.innerHTML=icon(p.icon);d.append(c,el('strong','',p.name),el('small','',a?'✓ 완료':'미완료'));$('stampGrid').append(d);}$('storageWarning').hidden=ok;$('storageWarning').textContent='이 브라우저에서 기록 저장이 불가능합니다. 담당 교사에게 문의하세요.';updateMapStamps();}
-read();render();window.addEventListener('storage',e=>{if(e.key===KEY){read();render();}});
+function render(){const n=Object.keys(stamps).length;$('topCount').textContent=`${n}/${P.length}`;$('count').textContent=`${n} / ${P.length}`;$('barFill').style.width=`${Math.min(100,n/cfg.threshold*100)}%`;document.querySelector('.bar').setAttribute('aria-valuemax',cfg.threshold);document.querySelector('.bar').setAttribute('aria-valuenow',Math.min(n,cfg.threshold));$('status').textContent=n>=cfg.threshold?'✓ 출석 인정 조건 충족! 동아리 담당 선생님께 보여 주세요.':`출석 인정까지 ${cfg.threshold-n}개의 스탬프가 더 필요해요!`;document.querySelector('.progress').classList.toggle('complete',n>=cfg.threshold);$('stampGrid').replaceChildren();for(const p of P){const a=Object.hasOwn(stamps,p.id),d=el('div','stamp'+(a?' done':'')),c=el('div','circle');d.style.setProperty('--color',p.color);c.innerHTML=icon(p.icon);d.append(c,el('strong','',p.name),el('small','',a?'✓ 완료':'미완료'));$('stampGrid').append(d);}$('storageWarning').hidden=ok;$('storageWarning').textContent='이 브라우저에서 기록 저장이 불가능합니다. 담당 교사에게 문의하세요.';updateMapStamps();updateProgramVisits();}
+read();render();window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();render();}});window.addEventListener('pageshow',e=>{if(e.persisted){read();render();}});
 function list(type){
  const parent=$('boothList');parent.replaceChildren();
  const items=P.filter(p=>p.type===type);
@@ -22,7 +38,7 @@ function list(type){
   if(type==='부스'){lines.push(`체험 프로그램: ${p.title||'추후 공개'}`);if(p.time)lines.push(`시간: ${p.time}`);}
   else{lines.push(`공연 시간: ${p.time||'추후 공개'}`,p.title?`작품명: ${p.title}`:'작품명 추후 공개');}
   if(p.description)lines.push(p.description);
-  detail.textContent=lines.join('\n');d.append(s,detail);parent.append(d);
+  detail.textContent=lines.join('\n');d.append(s,detail);setupVisitCard(d,label,p);parent.append(d);
  }
 }
 list('부스');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));list(b.dataset.tab);});
@@ -38,7 +54,7 @@ function renderSchedule(grade){const parent=$('scheduleList');parent.replaceChil
 let currentGrade='1';try{const saved=localStorage.getItem('sunjung.hanulje.2026.grade');if(saved==='1'||saved==='2')currentGrade=saved;}catch{}renderSchedule(currentGrade);document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{currentGrade=b.dataset.grade;try{localStorage.setItem('sunjung.hanulje.2026.grade',currentGrade);}catch{}renderSchedule(currentGrade);});
 // 대강당 공연 소개: 기존 부스 안내와 같은 펼침형 카드. 시간 및 순서는 한울제 일정에서 확인합니다.
 function stageHeading(parent,title,subtitle){const h=el('h2','stage-section-heading',title);h.append(el('small','',subtitle));parent.append(h);}
-function stageProgram(parent,p,genre,stamp=false){const d=el('details','program stage-program'),summary=el('summary'),i=el('div','icon-box');i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);const label=el('div','stage-program-label');label.append(el('strong','',p.name),el('small','',genre+(stamp?' · 스탬프 획득':'')));summary.append(i,label);const detail=el('div','detail');detail.append(el('strong','stage-detail-title','공연 소개'),el('div','stage-description',p.description||''));d.append(summary,detail);parent.append(d);}
+function stageProgram(parent,p,genre,stamp=false){const d=el('details','program stage-program'),summary=el('summary'),i=el('div','icon-box');i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);const label=el('div','stage-program-label');label.append(el('strong','',p.name),el('small','',genre+(stamp?' · 스탬프 획득':'')));summary.append(i,label);const detail=el('div','detail');detail.append(el('strong','stage-detail-title','공연 소개'),el('div','stage-description',p.description||''));d.append(summary,detail);if(stamp)setupVisitCard(d,label,p);parent.append(d);}
 const stageList=$('stageList');
 stageList.replaceChildren();
 stageHeading(stageList,'동아리 한마당','CLUB PERFORMANCE');
