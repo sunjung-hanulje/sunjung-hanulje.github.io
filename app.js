@@ -6,9 +6,9 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function panel(parent,title,body){const d=el('div','panel');if(title)d.append(el('h2','',title));d.append(el('p','',body));parent.append(d);}
 let stamps={},ok=true;
 function read(){try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');stamps=Object.fromEntries(P.filter(p=>data&&typeof data[p.id]==='string').map(p=>[p.id,data[p.id]]));localStorage.setItem(KEY,JSON.stringify(stamps));ok=true;}catch{ok=false;}}
-function render(){const n=Object.keys(stamps).length;$('topCount').textContent=`${n}/${P.length}`;$('count').textContent=`${n} / ${P.length}`;$('barFill').style.width=`${Math.min(100,n/cfg.threshold*100)}%`;document.querySelector('.bar').setAttribute('aria-valuemax',cfg.threshold);document.querySelector('.bar').setAttribute('aria-valuenow',Math.min(n,cfg.threshold));$('status').textContent=n>=cfg.threshold?'✓ 출석 인정 조건 충족! 담임 선생님께 보여 주세요.':`출석 인정까지 ${cfg.threshold-n}개의 스탬프가 더 필요해요!`;document.querySelector('.progress').classList.toggle('complete',n>=cfg.threshold);$('stampGrid').replaceChildren();for(const p of P){const a=Object.hasOwn(stamps,p.id),d=el('div','stamp'+(a?' done':'')),c=el('div','circle');d.style.setProperty('--color',p.color);c.innerHTML=icon(p.icon);d.append(c,el('strong','',p.name),el('small','',a?'✓ 완료':'미완료'));$('stampGrid').append(d);}$('storageWarning').hidden=ok;$('storageWarning').textContent='이 브라우저에서 기록 저장이 불가능합니다. 담당 교사에게 문의하세요.';}
+function render(){const n=Object.keys(stamps).length;$('topCount').textContent=`${n}/${P.length}`;$('count').textContent=`${n} / ${P.length}`;$('barFill').style.width=`${Math.min(100,n/cfg.threshold*100)}%`;document.querySelector('.bar').setAttribute('aria-valuemax',cfg.threshold);document.querySelector('.bar').setAttribute('aria-valuenow',Math.min(n,cfg.threshold));$('status').textContent=n>=cfg.threshold?'✓ 출석 인정 조건 충족! 담임 선생님께 보여 주세요.':`출석 인정까지 ${cfg.threshold-n}개의 스탬프가 더 필요해요!`;document.querySelector('.progress').classList.toggle('complete',n>=cfg.threshold);$('stampGrid').replaceChildren();for(const p of P){const a=Object.hasOwn(stamps,p.id),d=el('div','stamp'+(a?' done':'')),c=el('div','circle');d.style.setProperty('--color',p.color);c.innerHTML=icon(p.icon);d.append(c,el('strong','',p.name),el('small','',a?'✓ 완료':'미완료'));$('stampGrid').append(d);}$('storageWarning').hidden=ok;$('storageWarning').textContent='이 브라우저에서 기록 저장이 불가능합니다. 담당 교사에게 문의하세요.';updateMapStamps();}
 read();render();window.addEventListener('storage',e=>{if(e.key===KEY){read();render();}});
-function list(type){const parent=$('boothList');parent.replaceChildren();for(const p of P.filter(p=>p.type===type)){const d=el('details','program'),s=el('summary'),i=el('div','icon-box');i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);const label=el('div');label.append(el('strong','',p.name),el('small','',p.title||'프로그램 추후 공개'));s.append(i,label);d.append(s,el('div','detail',`${p.description||'소개글 준비 중'}\n장소: ${p.location||'추후 공개'}\n시간: ${p.time||'추후 공개'}`));parent.append(d);}}
+function list(type){const parent=$('boothList');parent.replaceChildren();for(const p of P.filter(p=>p.type===type)){const d=el('details','program'),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);const label=el('div');label.append(el('strong','',p.name),el('small','',p.title||'프로그램 추후 공개'));s.append(i,label);d.append(s,el('div','detail',`${p.description||'소개글 준비 중'}\n장소: ${p.location||'추후 공개'}\n시간: ${p.time||'추후 공개'}`));parent.append(d);}}
 list('부스');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));list(b.dataset.tab);});
 // 학년별 일정: 내용은 festival.js에서 수정합니다.
 const sc=cfg.schedule;
@@ -24,13 +24,56 @@ let currentGrade='1';try{const saved=localStorage.getItem('sunjung.hanulje.2026.
 function stageHeading(parent,title,subtitle){const h=el('h2','stage-section-heading',title);h.append(el('small','',subtitle));parent.append(h);}
 function stageProgram(parent,p,genre,stamp=false){const d=el('details','program stage-program'),summary=el('summary'),i=el('div','icon-box');i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);const label=el('div','stage-program-label');label.append(el('strong','',p.name),el('small','',genre+(stamp?' · 스탬프 획득':'')));summary.append(i,label);const detail=el('div','detail');detail.append(el('strong','stage-detail-title','공연 소개'),el('div','stage-description',p.description||''));d.append(summary,detail);parent.append(d);}
 const stageList=$('stageList');
+stageList.replaceChildren();
 stageHeading(stageList,'동아리 한마당','CLUB PERFORMANCE');
 for(const p of cfg.stage)stageProgram(stageList,p,p.genre);
 stageHeading(stageList,'밴드 공연','BAND PERFORMANCE');
 stageList.append(withIcon('stamp','스탬프를 획득할 수 있는 공연입니다.','stage-stamp-guide'));
 for(const p of P.filter(p=>p.type==='공연')){const international=p.id==='internationalband';stageProgram(stageList,{...p,name:international?p.name:'기간테스',color:international?'#57D8D1':'#FF6565'},international?'유학생 밴드부':'밴드부',true);}
 $('stageScheduleLink').prepend(inlineIcon('calendar','stage-link-icon'));
-if(cfg.mapImage){const img=el('img','map-img');img.src=cfg.mapImage;img.alt='한울제 배치도';$('mapContent').append(img);}else panel($('mapContent'),'배치도 준비 중','부스와 뮤지컬의 위치가 확정되면 공개됩니다.');for(const n of cfg.notice)panel($('noticeList'),'',n);
+// 본관 배치도: 이미지 파일 없이 HTML/CSS로 표시. 지도 클릭은 소개 이동만 수행합니다.
+function updateMapStamps(){
+ document.querySelectorAll('[data-map-stamp]').forEach(node=>{
+  const done=Object.hasOwn(stamps,node.dataset.mapStamp);
+  node.classList.toggle('map-visited',done);
+  const status=node.querySelector('.map-visit-status');if(status)status.textContent=done?'✓ 방문 완료':'미방문';
+  const mark=node.querySelector('.map-check');if(mark)mark.hidden=!done;
+ });
+}
+function openMapBooth(id){
+ const tab=document.querySelector('[data-tab="부스"]');if(tab)tab.click();
+ const reveal=()=>{const card=document.querySelector(`#boothList [data-program-id="${id}"]`);if(card){card.open=true;card.scrollIntoView({block:'start'});}};
+ if(location.hash==='#booths')reveal();else{window.addEventListener('hashchange',()=>requestAnimationFrame(reveal),{once:true});location.hash='booths';}
+}
+function mapButton(cls,label){const b=el('button',cls,label);b.type='button';return b;}
+function mapRoom(room,compact){
+ const [label,width,id,name,kind]=room;
+ const cell=compact||!id?el('div','map-room'):mapButton('map-room');
+ cell.classList.add(id?'map-active':kind==='facility'?'map-facility':kind==='entry'?'map-entry':'map-normal');
+ if(id){cell.dataset.mapStamp=id;const rooms=el('div','map-room-label');for(const part of label.split(' / '))rooms.append(el('span','',part));cell.append(rooms,el('strong','map-room-name',name));const check=el('span','map-check','✓');check.hidden=true;cell.append(check);
+ if(!compact){cell.setAttribute('aria-label',`${label} ${name} 소개 보기`);cell.onclick=()=>openMapBooth(id);}}
+ else if(label){cell.append(el('span','map-room-plain',label));if(width<50)cell.classList.add('map-room-narrow');}
+ return cell;
+}
+function mapRoomRow(rooms,compact){const row=el('div','map-room-row');row.style.gridTemplateColumns=rooms.map(r=>`${r[1]}fr`).join(' ');for(const r of rooms)row.append(mapRoom(r,compact));return row;}
+function initFestivalMap(){
+ const root=$('mapContent'),floors=cfg.mapFloors,order=['1','3','4'];root.replaceChildren();
+ const hero=el('div','map-hero');hero.append(el('span','map-hero-icon','⌖'));const heroText=el('div');heroText.append(el('h2','','본관 건물'),el('p','','1·3·4층 · 전시 및 체험 부스 10개'));hero.append(heroText);root.append(hero);
+ const legend=el('div','map-legend');for(const [cls,label] of [['map-active','운영 부스'],['map-normal','일반 교실'],['map-facility','교내 시설'],['map-visited','방문 완료']]){const item=el('span','map-legend-item'),sw=el('i',cls);sw.setAttribute('aria-hidden','true');item.append(sw,el('span','',label));legend.append(item);}
+ const overview=el('div','map-panel');overview.append(el('h2','','본관 전체 배치도'),el('p','map-muted','운영 층만 표시했습니다. 원하는 층을 누르면 상세 배치도를 볼 수 있습니다.'),legend);
+ const overviewScroll=el('div','map-scroll');overviewScroll.tabIndex=0;overviewScroll.setAttribute('aria-label','본관 전체 배치도 좌우 스크롤');const building=el('div','map-building');building.append(el('div','map-building-title','SUNJUNG HIGH SCHOOL'));
+ const tabs=el('div','map-floor-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','층 선택');const detail=el('div','map-panel map-detail');detail.id='mapFloorDetail';const list=el('div','map-floor-list');let current='1';
+ function selectFloor(f){current=f;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===f)));building.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===f)));detail.replaceChildren();list.replaceChildren();const rooms=floors[f],active=rooms.filter(r=>r[2]);const h=el('div','map-detail-head');h.append(el('h2','',`${f}층 배치도`),el('span','map-muted',`전시·체험 ${active.length}개`));detail.append(h);const scroller=el('div','map-scroll');scroller.tabIndex=0;scroller.setAttribute('aria-label',`${f}층 배치도 좌우 스크롤`);const inner=el('div','map-detail-inner');inner.append(mapRoomRow(rooms,false));scroller.append(inner);detail.append(scroller,el('p','map-scroll-hint','↔ 좌우로 밀어 배치도를 확인하세요. 노란색·초록색 부스를 누르면 소개로 이동합니다.'));list.append(el('h2','',`${f}층 전시·체험 부스`));
+ for(const r of active){const p=P.find(x=>x.id===r[2]);const b=mapButton('map-booth-card');b.dataset.mapStamp=p.id;const i=el('span','map-booth-icon');i.style.background=p.color;i.innerHTML=icon(p.icon);const text=el('span','map-booth-text');text.append(el('strong','',p.name),el('small','map-visit-status','미방문'));const loc=el('span','map-booth-location',r[0].replace(' / ',' · '));b.append(i,text,loc,el('span','map-booth-arrow','›'));b.onclick=()=>openMapBooth(p.id);list.append(b);}
+ updateMapStamps();}
+ for(const f of [...order].reverse()){const b=mapButton('map-overview-floor');b.dataset.floor=f;b.setAttribute('aria-label',`${f}층 상세 배치도`);const label=el('span','map-floor-label',`${f}F`);b.append(label,mapRoomRow(floors[f],true));b.onclick=()=>{selectFloor(f);tabs.scrollIntoView({block:'start'});};building.append(b);}
+ overviewScroll.append(building);overview.append(overviewScroll,el('p','map-scroll-hint','↔ 작은 화면에서는 좌우로 밀어 확인하세요.'));root.append(overview,el('h2','map-select-title','층별 배치도'));
+ for(const f of order){const b=mapButton('map-floor-tab');b.dataset.floor=f;b.append(el('strong','',`${f}F`),el('span','',`${f}층`));b.onclick=()=>selectFloor(f);tabs.append(b);}
+ root.append(tabs,detail,list);const link=mapButton('primary map-booths-link');link.append(inlineIcon('drama','map-link-icon'));const label=el('span','map-link-label');label.append(el('strong','','부스&뮤지컬 안내 바로가기'),el('small','','동아리별 체험 프로그램을 확인하세요.'));link.append(label,el('span','map-booth-arrow','›'));link.onclick=()=>location.hash='booths';root.append(link);selectFloor(current);
+}
+initFestivalMap();
+
+for(const n of cfg.notice)panel($('noticeList'),'',n);
 // 교장선생님 인사말
 const greeting=cfg.greeting||{},message=String(greeting.message||'').trim();
 if(message){for(const paragraph of message.split(/\r?\n/)){if(paragraph.trim())$('greetingMessage').append(el('p','',paragraph));}if(String(greeting.signature||'').trim()){$('greetingSignature').textContent=greeting.signature;$('greetingSignature').hidden=false;}}else $('greetingMessage').append(el('p','greeting-pending','교장선생님 인사말은 추후 공개됩니다.'));
