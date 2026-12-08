@@ -31,6 +31,40 @@ stageHeading(stageList,'밴드 공연','BAND PERFORMANCE');
 stageList.append(withIcon('stamp','스탬프를 획득할 수 있는 공연입니다.','stage-stamp-guide'));
 for(const p of P.filter(p=>p.type==='공연')){const international=p.id==='internationalband';stageProgram(stageList,{...p,name:international?p.name:'기간테스',color:international?'#57D8D1':'#FF6565'},international?'유학생 밴드부':'밴드부',true);}
 $('stageScheduleLink').prepend(inlineIcon('calendar','stage-link-icon'));
+// 반별 좌석표: 무대를 위쪽으로, 1층의 각 좌석을 왼쪽부터 순서대로 배정.
+const seatColors=['#ffc6c6','#ffdcab','#fff19c','#d3e99e','#64b5f6','#a2e5e4','#a4d1ff','#b6b9fa','#ef92cd','#f8b9e6','#efa5b9','#c5d9be','#5276bd'];
+const seatZones=[{name:'가 구역',x:30,cols:9},{name:'나 구역',x:232,cols:11},{name:'다 구역',x:474,cols:9}];
+function seatClass(z,r,c){
+ if(z===1){if(r===0)return 0;const n=(r-1)*11+c;return n<108?6+Math.floor(n/27):n<110?0:n<137?5:0;}
+ if(z===0&&((r===0&&c<4)||(r===1&&c<3)))return -1;
+ if(z===2&&((r===0&&c>4)||(r===1&&c>5)))return -1;
+ const n=r===0?(z===0?c-4:c):r===1?(z===0?5+c-3:5+c):11+(r-2)*9+c;
+ return n<108?(z===0?1:10)+Math.floor(n/27):0;
+}
+function initSeating(){
+ const svg=$('seatingSvg'),ns='http://www.w3.org/2000/svg',buttons=$('seatingClassButtons');
+ function node(tag,attrs={},txt){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;return e;}
+ function label(x,y,txt,extra={}){return node('text',{x,y,'text-anchor':'middle',fill:'#191717','font-size':13,'font-weight':800,...extra},txt);}
+ svg.append(node('rect',{x:100,y:6,width:480,height:34,rx:3,fill:'#57d8d1',stroke:'#191717','stroke-width':2}),label(340,28,'무 대',{'font-size':17}));
+ for(let r=0;r<14;r++)svg.append(label(15,86+r*22,String(r+1),{'font-size':10,'font-weight':600}));
+ for(const x of [221,463])svg.append(label(x,220,'통로',{transform:`rotate(-90 ${x} 220)`,'font-size':11}));
+ seatZones.forEach((zone,z)=>{
+  svg.append(label(zone.x+zone.cols*20/2-1,59,zone.name,{'font-size':15}));
+  for(let r=0;r<14;r++)for(let c=0;c<zone.cols;c++){
+   const n=seatClass(z,r,c);if(n<0)continue;
+   const x=zone.x+c*20,y=72+r*22,g=node('g',{'data-seat-class':n,'data-zone':z,'data-row':r+1,'data-col':c+1,class:'seating-cell'});
+   g.append(node('rect',{x,y,width:18,height:20,rx:1,fill:n?seatColors[n-1]:'#ffffff',stroke:'#888','stroke-width':.75}));
+   if(n)g.append(label(x+9,y+14,String(n),{'font-size':11,fill:n===13?'#ffffff':'#191717'}));svg.append(g);
+  }
+ });
+ let selected=0;
+ function choose(n){selected=n;buttons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.class)===n)));svg.querySelectorAll('[data-seat-class]').forEach(g=>{const match=Number(g.dataset.seatClass)===n;g.classList.toggle('seat-muted',n!==0&&!match);g.classList.toggle('seat-active',n!==0&&match);});$('seatingSelection').textContent=n?`${n}반 · ${n<=4?'가':n<=9?'나':'다'} 구역`:'전체 좌석표';}
+ for(let n=0;n<=13;n++){const b=el('button','seating-class-button',n?`${n}반`:'전체 보기');b.type='button';b.dataset.class=n;b.style.setProperty('--seat-color',n?seatColors[n-1]:'#ffffff');if(n===13)b.style.color='#fff';b.onclick=()=>choose(n===selected?0:n);buttons.append(b);}choose(0);
+ const zoom=$('seatingZoom');zoom.onclick=()=>{const expanded=zoom.getAttribute('aria-pressed')!=='true';zoom.setAttribute('aria-pressed',String(expanded));zoom.textContent=expanded?'좌석표 축소 −':'좌석표 확대 ＋';$('seatingScroll').classList.toggle('seating-expanded',expanded);if(!expanded)$('seatingScroll').scrollLeft=0;};
+}
+function selectStageTab(tab){const seating=tab==='seating';$('stagePerformance').hidden=seating;$('stageSeating').hidden=!seating;document.querySelectorAll('[data-stage-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.stageTab===tab)));}
+initSeating();document.querySelectorAll('[data-stage-tab]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.stageTab;});
+
 // 본관 배치도: 이미지 파일 없이 HTML/CSS로 표시. 지도 클릭은 소개 이동만 수행합니다.
 function updateMapStamps(){
  document.querySelectorAll('[data-map-stamp]').forEach(node=>{
@@ -79,7 +113,7 @@ function initFestivalMap(){
  for(const [floor,name,desc,key,color] of [['2','대강당','동아리 한마당 · 밴드 공연','music','#B98AF2'],['1','예감실','뮤지컬 공연','drama','#FF8BC1']]){
   const row=mapButton('map-hall-floor');row.setAttribute('aria-label',`${floor}층 ${name} 공연 안내 보기`);const loc=el('span','map-hall-floor-label',`${floor}F`),room=el('span','map-hall-room');room.style.background=color;const sym=inlineIcon(key,'map-hall-icon'),txt=el('span','map-hall-text');txt.append(el('strong','',name),el('small','',desc));room.append(sym,txt,el('span','map-booth-arrow','›'));row.append(loc,room);row.onclick=()=>{if(floor==='2'){location.hash='stage';}else{document.querySelector('[data-tab="뮤지컬"]')?.click();location.hash='booths';}};hallBuilding.append(row);
  }
- hallPanel.append(hallBuilding);hall.append(hallPanel);selectFloor(current);selectBuilding(true);
+ hallPanel.append(hallBuilding);const seatLink=mapButton('primary map-seating-link');seatLink.append(inlineIcon('pin','stage-link-icon'));const seatLabel=el('span','stage-link-label');seatLabel.append(el('strong','','대강당 반별 좌석표 확인하기'),el('small','','학급별 지정 좌석 안내'));seatLink.append(seatLabel,el('span','stage-link-arrow','›'));seatLink.onclick=()=>{location.hash='seating';};hallPanel.append(seatLink);hall.append(hallPanel);selectFloor(current);selectBuilding(true);
 }
 initFestivalMap();
 
@@ -88,7 +122,7 @@ $('noticeRosterClose').addEventListener('click',()=>{const roster=$('noticeRoste
 // 교장선생님 인사말
 const greeting=cfg.greeting||{},message=String(greeting.message||'').trim();
 if(message){for(const paragraph of message.split(/\r?\n/)){if(paragraph.trim())$('greetingMessage').append(el('p','',paragraph));}if(String(greeting.signature||'').trim()){$('greetingSignature').textContent=greeting.signature;$('greetingSignature').hidden=false;}}else $('greetingMessage').append(el('p','greeting-pending','교장선생님 인사말은 추후 공개됩니다.'));
-function show(){const h=location.hash.slice(1),target=['home','greeting','schedule','booths','stage','map','passport','notice'].includes(h)?h:'home';document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==target);window.scrollTo(0,0);}window.addEventListener('hashchange',show);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);show();
+function show(){const h=location.hash.slice(1),target=h==='seating'?'stage':['home','greeting','schedule','booths','stage','map','passport','notice'].includes(h)?h:'home';if(target==='stage')selectStageTab(h==='seating'?'seating':'stage');document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==target);window.scrollTo(0,0);}window.addEventListener('hashchange',show);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);show();
 function recognize(raw){let code=String(raw).trim();try{const u=new URL(code);if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,''))return null;code=u.searchParams.get('stamp')||'';}catch{}return P.find(p=>p.code===code);}
 function award(p){read();if(!ok){render();$('feedback').textContent='저장에 실패했습니다. 담당 교사에게 문의하세요.';return;}if(Object.hasOwn(stamps,p.id)){$('feedback').textContent=p.name+' : 이미 획득한 스탬프입니다.';render();return;}try{const next={...stamps,[p.id]:new Date().toISOString()};localStorage.setItem(KEY,JSON.stringify(next));stamps=next;render();$('feedback').textContent=p.name+' 스탬프를 획득했습니다!';}catch{ok=false;render();$('feedback').textContent='저장에 실패했습니다. 담당 교사에게 문의하세요.';}}
 const url=new URL(location.href);if(url.searchParams.has('stamp')){const p=recognize(url.href);url.searchParams.delete('stamp');url.hash='passport';history.replaceState(null,'',url);show();if(p)award(p);else $('feedback').textContent='한울제 활동 QR코드가 아닙니다.';}

@@ -45,3 +45,24 @@
 .notice-etiquette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:11px}.notice-etiquette>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;background:#fce8f2;border:1px solid var(--ink);padding:12px 5px;font-weight:650}.notice-etiquette .notice-icon{width:30px;height:30px}
 .notice-browser{border:1px solid #d4a52f;background:#fff1be;color:#69450e;padding:11px;margin:0 0 12px}.notice-browser p{margin:5px 0 0}
 .notice-closing{text-align:center;padding:17px 10px;word-break:keep-all}.notice-dots{display:flex;justify-content:center;gap:5px;margin:0 0 10px}.notice-dots i{width:8px;height:8px;border-radius:50%}.notice-closing h2{font-size:17px;margin:0 0 6px}.notice-closing p{margin:3px 0;font-size:13px}.notice-closing strong{font-size:13px}
+
+/* V19 대강당 공연 안내 & 반별 좌석표 */
+.menu button[data-go="stage"]{word-break:keep-all;line-height:1.25}
+.stage-tabs button[aria-pressed=true]{background:#B98AF2;color:#191717}
+.stage-tabs button{word-break:keep-all;min-height:46px}
+.seating-panel{padding:12px;min-width:0}
+.seating-panel h2{font-size:19px;margin-bottom:5px;word-break:keep-all}
+.seating-panel .seating-hint{font-size:12px;color:#625b54;word-break:keep-all;margin:8px 0 12px}
+.seating-classes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.seating-class-button{border:1.5px solid #191717;background:var(--seat-color);border-radius:4px;padding:8px 2px;font-size:13px;font-weight:850;white-space:nowrap;min-height:36px}
+.seating-class-button[data-class="0"]{grid-column:span 2}
+.seating-class-button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #191717,2px 2px 0 #191717}
+.seating-panel .seating-selection{font-size:14px;font-weight:900;margin:12px 0 8px}
+.seating-tools{display:flex;justify-content:flex-end;margin:0 0 8px}
+.seating-tools button{border:1.5px solid #191717;background:#fff5df;padding:6px 10px;font-size:12px;font-weight:850;border-radius:4px}
+.seating-scroll{width:100%;overflow-x:auto;background:#fff;border:1px solid #d5ccbc;border-radius:5px;padding:5px;overscroll-behavior-x:contain}
+.seating-scroll svg{display:block;width:100%;height:auto;max-width:none}
+.seating-scroll.seating-expanded svg{width:max(100%,900px)}
+.seating-cell.seat-muted{opacity:.16}.seating-cell.seat-active rect{stroke:#191717;stroke-width:1.6}
+.map-seating-link{display:flex;align-items:center;gap:10px;text-align:left;margin-top:14px;background:#57d8d1}
+@media(max-width:360px){.seating-panel{padding:8px}.seating-classes{gap:4px}.seating-class-button{font-size:12px}}
