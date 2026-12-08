@@ -60,7 +60,7 @@ function initFestivalMap(){
  const root=$('mapContent'),floors=cfg.mapFloors,order=['1','3','4'];root.replaceChildren();
  const buildings=el('div','map-building-tabs');buildings.setAttribute('role','group');buildings.setAttribute('aria-label','건물 선택');
  const main=el('div','map-building-pane'),hall=el('div','map-building-pane');main.id='mapMainBuilding';hall.id='mapChungjeongHall';
- const mainTab=mapButton('map-building-tab','본관 건물'),hallTab=mapButton('map-building-tab','충정회관');
+ const mainTab=mapButton('map-building-tab','본관'),hallTab=mapButton('map-building-tab','충정회관');
  mainTab.setAttribute('aria-controls',main.id);hallTab.setAttribute('aria-controls',hall.id);
  function selectBuilding(isMain){main.hidden=!isMain;hall.hidden=isMain;mainTab.setAttribute('aria-pressed',String(isMain));hallTab.setAttribute('aria-pressed',String(!isMain));}
  mainTab.onclick=()=>selectBuilding(true);hallTab.onclick=()=>selectBuilding(false);buildings.append(mainTab,hallTab);root.append(buildings,main,hall);
@@ -74,7 +74,7 @@ function initFestivalMap(){
  for(const f of [...order].reverse()){const b=mapButton('map-overview-floor');b.dataset.floor=f;b.setAttribute('aria-label',`${f}층 전시·체험 부스 보기`);const label=el('span','map-floor-label',`${f}F`);b.append(label,mapRoomRow(floors[f],true));b.onclick=()=>{selectFloor(f);tabs.scrollIntoView({block:'start'});};building.append(b);}
  overviewScroll.append(building);overview.append(overviewScroll,el('p','map-scroll-hint','↔ 작은 화면에서는 좌우로 밀어 확인하세요.'));main.append(overview,el('h2','map-select-title','층별 전시·체험 부스'));
  for(const f of order){const b=mapButton('map-floor-tab');b.dataset.floor=f;b.append(el('strong','',`${f}F`),el('span','',`${f}층`));b.onclick=()=>selectFloor(f);tabs.append(b);}
- main.append(tabs,list);const link=mapButton('primary map-booths-link');link.append(inlineIcon('drama','map-link-icon'));const label=el('span','map-link-label');label.append(el('strong','','부스&뮤지컬 안내 바로가기'),el('small','','동아리별 체험 프로그램을 확인하세요.'));link.append(label,el('span','map-booth-arrow','›'));link.onclick=()=>location.hash='booths';main.append(link);
+ main.append(tabs,list);
  const hallPanel=el('div','map-panel map-hall-panel');hallPanel.append(el('h2','','충정회관 층별 안내'));const hallBuilding=el('div','map-hall-building');hallBuilding.append(el('div','map-building-title','충정회관'));
  for(const [floor,name,desc,key,color] of [['2','대강당','동아리 한마당 · 밴드 공연','music','#B98AF2'],['1','예감실','뮤지컬 공연','drama','#FF8BC1']]){
   const row=mapButton('map-hall-floor');row.setAttribute('aria-label',`${floor}층 ${name} 공연 안내 보기`);const loc=el('span','map-hall-floor-label',`${floor}F`),room=el('span','map-hall-room');room.style.background=color;const sym=inlineIcon(key,'map-hall-icon'),txt=el('span','map-hall-text');txt.append(el('strong','',name),el('small','',desc));room.append(sym,txt,el('span','map-booth-arrow','›'));row.append(loc,room);row.onclick=()=>{if(floor==='2'){location.hash='stage';}else{document.querySelector('[data-tab="뮤지컬"]')?.click();location.hash='booths';}};hallBuilding.append(row);
