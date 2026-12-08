@@ -15,9 +15,9 @@ window.FESTIVAL = {
   mapFloors: {
     "4": [["1-11", 76], ["1-12", 78, "art", "아티움"], ["2-8", 77], ["2-7", 82, "counsel", "또래상담부"], ["2-6", 83], ["2-5", 81, "earth", "성화부"], ["2-4", 82], ["2-3 / 2-2", 181, "education", "안다미로"], ["2-1", 90]],
     "3": [["1-10", 76], ["1-9", 78, "japan", "아오하루"], ["1-8", 77], ["1-7", 82, "photo", "사진부"], ["1-6", 83], ["1-5", 81, "book", "백합동인"], ["1-4", 82], ["1-3 / 1-2", 181, "broadcast", "방송부 SJBC"], ["1-1", 90]],
-    "1": [["", 76], ["보건실", 78, null, null, "facility"], ["교장실", 77, null, null, "facility"], ["행정실", 82, null, null, "facility"], ["중앙현관", 164, null, null, "entry"], ["행정실", 39, null, null, "facility"], ["방송실", 43, null, null, "facility"], ["가우스실", 90, "fitness", "건강체력 5꽉"], ["페르마실", 91, "math", "수식세움"], ["갈로아실", 90]]
+    "1": [["", 76], ["보건실", 78, null, null, "facility"], ["교장실", 77, null, null, "facility"], ["행정실", 82, null, null, "facility"], ["중앙현관", 164, null, null, "entry"], ["행정실", 39, null, null, "facility"], ["방송실", 43, null, null, "facility"], ["가우스실", 90, "fitness", "건강체력 5꽉"], ["폐르마실", 91, "math", "수식세움"], ["갈로아실", 90]]
   }, // 본관 교실 배열: 방 이름, 폭, 프로그램 ID, 지도 표시명, 시설 유형
-  notice: ['동아리별 소개글과 뮤지컬 참여 학급 및 작품명은 추후 공개됩니다.'],
+  notice: ['동아리별 상세 소개글과 뮤지컬 작품명은 추후 공개됩니다.'],
   // 동아리 한마당 공연 소개: description에 소개글을 입력하세요. 밴드 소개는 아래 programs의 해당 팀 description을 수정하세요.
   stage: [
     {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:''},
@@ -27,20 +27,20 @@ window.FESTIVAL = {
     {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:''}
   ],
   programs: [
-    {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "", "location": "1층 가우스실", "time": "", "description": ""},
-    {"id": "book", "name": "백합동인(교지편집부)", "type": "부스", "icon": "book", "color": "#F2C400", "code": "HANUL26-6826de16f344d5be3fbfb2c4", "title": "", "location": "3층 1-5", "time": "", "description": ""},
-    {"id": "math", "name": "수식세움", "type": "부스", "icon": "calculator", "color": "#2459E8", "code": "HANUL26-a8a4e4a4a7af73768080dd8c", "title": "", "location": "1층 페르마실", "time": "", "description": ""},
-    {"id": "art", "name": "아티움(미술부)", "type": "부스", "icon": "palette", "color": "#ED258C", "code": "HANUL26-04f4dbb04a9365124505b80a", "title": "", "location": "4층 1-12", "time": "", "description": ""},
-    {"id": "counsel", "name": "또래상담부", "type": "부스", "icon": "heart", "color": "#E83F55", "code": "HANUL26-4cd77c63e861523f8bf34955", "title": "", "location": "4층 2-7", "time": "", "description": ""},
-    {"id": "education", "name": "안다미로", "type": "부스", "icon": "cap", "color": "#9853D1", "code": "HANUL26-6349bec152e93c51cc328ac9", "title": "", "location": "4층 2-3 · 2-2", "time": "", "description": ""},
-    {"id": "broadcast", "name": "SJBC 방송부", "type": "부스", "icon": "mic", "color": "#079EBE", "code": "HANUL26-120403605846e975ba1fc6e0", "title": "", "location": "3층 1-3 · 1-2", "time": "", "description": ""},
-    {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "", "location": "4층 2-5", "time": "", "description": ""},
-    {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "", "location": "3층 1-7", "time": "", "description": ""},
-    {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "", "location": "3층 1-9", "time": "", "description": ""},
+    {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "철봉 밴드 걸기, 팔씨름, 악력·배근력 측정", "location": "1층 가우스실", "time": "", "description": ""},
+    {"id": "book", "name": "백합동인(교지편집부)", "type": "부스", "icon": "book", "color": "#F2C400", "code": "HANUL26-6826de16f344d5be3fbfb2c4", "title": "문학 퀴즈, 릴레이 소설, 응원 문구 작성", "location": "3층 1-5", "time": "", "description": ""},
+    {"id": "math", "name": "수식세움", "type": "부스", "icon": "calculator", "color": "#2459E8", "code": "HANUL26-a8a4e4a4a7af73768080dd8c", "title": "암산 및 수학적 사고력 미션 체험", "location": "1층 폐르마실", "time": "", "description": ""},
+    {"id": "art", "name": "아티움(미술부)", "type": "부스", "icon": "palette", "color": "#ED258C", "code": "HANUL26-04f4dbb04a9365124505b80a", "title": "페이스페인팅 및 캐리커처 체험", "location": "4층 1-12", "time": "", "description": ""},
+    {"id": "counsel", "name": "또래상담부", "type": "부스", "icon": "heart", "color": "#E83F55", "code": "HANUL26-4cd77c63e861523f8bf34955", "title": "타로카드 고민 상담 및 카페 운영", "location": "4층 2-7", "time": "", "description": ""},
+    {"id": "education", "name": "안다미로(교육봉사부)", "type": "부스", "icon": "cap", "color": "#9853D1", "code": "HANUL26-6349bec152e93c51cc328ac9", "title": "낚시 체험, 스티커 타투, 소통 라운지", "location": "4층 2-3 · 2-2", "time": "", "description": ""},
+    {"id": "broadcast", "name": "SJBC 방송부", "type": "부스", "icon": "mic", "color": "#079EBE", "code": "HANUL26-120403605846e975ba1fc6e0", "title": "방송 체험 부스", "location": "3층 1-3 · 1-2", "time": "", "description": ""},
+    {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "환경 보호 주제 사격 및 병뚜껑 컬링", "location": "4층 2-5", "time": "", "description": ""},
+    {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "인물 찾기 게임 및 교내 장소 사진 퀴즈", "location": "3층 1-7", "time": "", "description": ""},
+    {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "일본 전통 놀이, 유카타 착용, 소원 쓰기", "location": "3층 1-9", "time": "", "description": ""},
     {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
     {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": ""},
-    {"id": "musical1", "name": "뮤지컬 ①", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "예감실", "time": "13:10 – 13:25", "description": ""},
-    {"id": "musical2", "name": "뮤지컬 ②", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "예감실", "time": "13:35 – 13:50", "description": ""},
-    {"id": "musical3", "name": "뮤지컬 ③", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "", "location": "예감실", "time": "14:00 – 14:15", "description": ""}
+    {"id": "musical1", "name": "뮤지컬 ① (1학년 12반)", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "충정회관 예감실", "time": "13:10 – 13:25", "description": ""},
+    {"id": "musical2", "name": "뮤지컬 ② (1학년 13반)", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "충정회관 예감실", "time": "13:35 – 13:50", "description": ""},
+    {"id": "musical3", "name": "뮤지컬 ③ (1학년 8반)", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "", "location": "충정회관 예감실", "time": "14:00 – 14:15", "description": ""}
   ]
 };

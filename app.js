@@ -8,7 +8,23 @@ let stamps={},ok=true;
 function read(){try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');stamps=Object.fromEntries(P.filter(p=>data&&typeof data[p.id]==='string').map(p=>[p.id,data[p.id]]));localStorage.setItem(KEY,JSON.stringify(stamps));ok=true;}catch{ok=false;}}
 function render(){const n=Object.keys(stamps).length;$('topCount').textContent=`${n}/${P.length}`;$('count').textContent=`${n} / ${P.length}`;$('barFill').style.width=`${Math.min(100,n/cfg.threshold*100)}%`;document.querySelector('.bar').setAttribute('aria-valuemax',cfg.threshold);document.querySelector('.bar').setAttribute('aria-valuenow',Math.min(n,cfg.threshold));$('status').textContent=n>=cfg.threshold?'✓ 출석 인정 조건 충족! 동아리 담당 선생님께 보여 주세요.':`출석 인정까지 ${cfg.threshold-n}개의 스탬프가 더 필요해요!`;document.querySelector('.progress').classList.toggle('complete',n>=cfg.threshold);$('stampGrid').replaceChildren();for(const p of P){const a=Object.hasOwn(stamps,p.id),d=el('div','stamp'+(a?' done':'')),c=el('div','circle');d.style.setProperty('--color',p.color);c.innerHTML=icon(p.icon);d.append(c,el('strong','',p.name),el('small','',a?'✓ 완료':'미완료'));$('stampGrid').append(d);}$('storageWarning').hidden=ok;$('storageWarning').textContent='이 브라우저에서 기록 저장이 불가능합니다. 담당 교사에게 문의하세요.';updateMapStamps();}
 read();render();window.addEventListener('storage',e=>{if(e.key===KEY){read();render();}});
-function list(type){const parent=$('boothList');parent.replaceChildren();for(const p of P.filter(p=>p.type===type)){const d=el('details','program'),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);const label=el('div');label.append(el('strong','',p.name),el('small','',p.title||'프로그램 추후 공개'));s.append(i,label);d.append(s,el('div','detail',`${p.description||'소개글 준비 중'}\n장소: ${p.location||'추후 공개'}\n시간: ${p.time||'추후 공개'}`));parent.append(d);}}
+function list(type){
+ const parent=$('boothList');parent.replaceChildren();
+ const items=P.filter(p=>p.type===type);
+ if(type==='부스')items.sort((a,b)=>(a.id==='broadcast'?'방송부':a.name).localeCompare(b.id==='broadcast'?'방송부':b.name,'ko'));
+ for(const p of items){
+  const d=el('details','program'),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);
+  const label=el('div','booth-program-label'),loc=el('div','booth-program-location');loc.append(inlineIcon('pin','booth-location-icon'),el('span','',p.location||'추후 공개'));
+  label.append(el('strong','',p.name),loc,el('small','booth-program-title',type==='뮤지컬'?p.time:p.title||'프로그램 추후 공개'));
+  s.append(i,label);
+  const detail=el('div','detail');
+  const lines=[`장소: ${p.location||'추후 공개'}`];
+  if(type==='부스'){lines.push(`체험 프로그램: ${p.title||'추후 공개'}`);if(p.time)lines.push(`시간: ${p.time}`);}
+  else{lines.push(`공연 시간: ${p.time||'추후 공개'}`,p.title?`작품명: ${p.title}`:'작품명 추후 공개');}
+  if(p.description)lines.push(p.description);
+  detail.textContent=lines.join('\n');d.append(s,detail);parent.append(d);
+ }
+}
 list('부스');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));list(b.dataset.tab);});
 // 학년별 일정: 내용은 festival.js에서 수정합니다.
 const sc=cfg.schedule;
