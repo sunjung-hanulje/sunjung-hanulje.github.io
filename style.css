@@ -92,10 +92,6 @@ details.program.program-visited{background:var(--visit-bg)}
 #home .hero.hero-poster::before,#home .hero.hero-poster::after{content:none}
 #home .hero-poster-image{display:block;width:100%;height:auto;margin:0}
 
-/* V28: approved global Memphis wallpaper. */
-body{background-color:#fff5df;background-image:url("memphis-bg.svg"),radial-gradient(#e8d8b9 .7px,transparent .7px);background-size:420px 470px,9px 9px;background-position:0 0,0 0;background-repeat:repeat;}
-@media(max-width:600px){body{background-size:320px 358px,9px 9px;}}
-
 /* V28: keep artwork border, remove external hero shadow only. */
 #home .hero.hero-poster{box-shadow:none}
 /* New stamp feedback: a single short bounce and colored paper confetti. */
