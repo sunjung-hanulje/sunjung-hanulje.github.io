@@ -8,7 +8,7 @@ window.FESTIVAL = {
     morning:{'1':'10:30 – 12:00','2':'08:50 – 12:00'},
     afternoon:{'1':'13:00 – 15:00','2':'13:00 – 13:30'},
     stage:{'1':'08:50 – 10:20','2':'13:30 – 15:00'}, band:'11:10 – 12:00',
-    musicalTimes:['13:10 – 13:25','13:35 – 13:50','14:00 – 14:15'], musicalCounts:{'1':3,'2':1},
+    musicalTimes:['13:10 – 13:25','13:35 – 13:50','14:00 – 14:15'], musicalCounts:{'1':3,'2':0},
     selectionText:'원하는 프로그램을 자유롭게 선택하여 참여하세요.',
     stageOrder:[{name:'방송부 영상 상영'},{name:'교장선생님 개최사',grade1Only:true},{name:'건강체력 5꽉 (포징)'},{name:'Axis Girls (댄스)'},{name:'NS (댄스)'},{name:'학생회 이벤트',event:true},{name:'다락 (연극)'}]
   },
