@@ -91,3 +91,23 @@ details.program.program-visited{background:var(--visit-bg)}
 #home .hero.hero-poster{padding:0;border:0;background:#fff4db;line-height:0}
 #home .hero.hero-poster::before,#home .hero.hero-poster::after{content:none}
 #home .hero-poster-image{display:block;width:100%;height:auto;margin:0}
+
+/* V28: approved global Memphis wallpaper. */
+body{background-color:#fff5df;background-image:url("memphis-bg.svg"),radial-gradient(#e8d8b9 .7px,transparent .7px);background-size:420px 470px,9px 9px;background-position:0 0,0 0;background-repeat:repeat;}
+@media(max-width:600px){body{background-size:320px 358px,9px 9px;}}
+
+/* V28: keep artwork border, remove external hero shadow only. */
+#home .hero.hero-poster{box-shadow:none}
+/* New stamp feedback: a single short bounce and colored paper confetti. */
+.stamp{position:relative;scroll-margin-top:72px}
+.stamp.stamp-new{z-index:1;animation:stamp-card-flash .65s ease-out both}
+.stamp.stamp-new .circle{animation:stamp-pop .48s cubic-bezier(.22,.72,.32,1) both}
+.stamp-particles{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+.stamp-particles i{position:absolute;top:39px;left:50%;width:7px;height:7px;background:var(--particle);border-radius:1px;animation:stamp-confetti .65s ease-out both}
+.stamp-particles i:nth-child(2n){border-radius:50%;width:6px;height:6px}
+#count.stamp-count-new,#topCount.stamp-count-new{display:inline-block;animation:stamp-count-pop .48s ease-out both}
+@keyframes stamp-pop{0%{opacity:0;transform:scale(1.55) rotate(-12deg)}35%{opacity:1;transform:scale(.87) rotate(5deg)}68%{transform:scale(1.09) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes stamp-card-flash{0%{box-shadow:0 0 0 0 var(--color)}35%{box-shadow:0 0 0 3px var(--color)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes stamp-confetti{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}20%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.75)}}
+@keyframes stamp-count-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.stamp.stamp-new,.stamp.stamp-new .circle,#count.stamp-count-new,#topCount.stamp-count-new{animation:none}.stamp-particles{display:none}}
