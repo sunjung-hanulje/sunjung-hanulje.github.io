@@ -86,3 +86,8 @@ details.program.program-visited{background:var(--visit-bg)}
 .notice-etiquette>a.notice-seating-link{background:#57d8d1;color:var(--ink);text-decoration:none;cursor:pointer;word-break:keep-all;font-weight:850}
 .notice-seating-link:focus-visible{outline:3px solid #2459e8;outline-offset:3px}
 .notice-seating-link:active{transform:translateY(1px)}
+
+/* V27: approved homepage artwork only; border is included in the artwork. */
+#home .hero.hero-poster{padding:0;border:0;background:#fff4db;line-height:0}
+#home .hero.hero-poster::before,#home .hero.hero-poster::after{content:none}
+#home .hero-poster-image{display:block;width:100%;height:auto;margin:0}
