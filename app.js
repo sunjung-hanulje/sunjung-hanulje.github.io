@@ -153,7 +153,18 @@ initFestivalMap();
 $('noticeRosterClose').addEventListener('click',()=>{const roster=$('noticeRosterClose').closest('details');roster.open=false;roster.querySelector('summary').focus();roster.scrollIntoView({block:'nearest'});});
 // 교장선생님 인사말
 const greeting=cfg.greeting||{},message=String(greeting.message||'').trim();
-if(message){for(const paragraph of message.split(/\r?\n/)){if(paragraph.trim())$('greetingMessage').append(el('p','',paragraph));}if(String(greeting.signature||'').trim()){$('greetingSignature').textContent=greeting.signature;$('greetingSignature').hidden=false;}}else $('greetingMessage').append(el('p','greeting-pending','교장선생님 인사말은 추후 공개됩니다.'));
+if(message){
+  for(const paragraph of message.split(/\r?\n[ \t]*\r?\n/)){
+    if(paragraph.trim())$('greetingMessage').append(el('p','',paragraph));
+  }
+  const signature=$('greetingSignature');
+  if(String(greeting.signature||'').trim()){
+    if(greeting.signatureTitle&&greeting.signatureName){
+      signature.append(document.createTextNode(greeting.signatureTitle+' '),el('b','',greeting.signatureName));
+    }else signature.textContent=greeting.signature;
+    signature.hidden=false;
+  }
+}else $('greetingMessage').append(el('p','greeting-pending','교장선생님 인사말은 추후 공개됩니다.'));
 function show(){const h=location.hash.slice(1),target=h==='seating'?'stage':['home','greeting','schedule','booths','stage','map','passport','notice'].includes(h)?h:'home';if(target==='stage')selectStageTab(h==='seating'?'seating':'stage');document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!==target);window.scrollTo(0,0);}window.addEventListener('hashchange',show);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);show();
 function recognize(raw){let code=String(raw).trim();try{const u=new URL(code);if(u.origin!==location.origin||u.pathname.replace(/index\.html$/,'')!==location.pathname.replace(/index\.html$/,''))return null;code=u.searchParams.get('stamp')||'';}catch{}return P.find(p=>p.code===code);}
 // V28: visual feedback only after a newly earned stamp has been saved.

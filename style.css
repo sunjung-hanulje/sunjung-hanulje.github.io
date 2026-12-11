@@ -118,3 +118,18 @@ details.program.program-visited{background:var(--visit-bg)}
 .passport-head p{font-weight:750;font-size:13px;margin:0;line-height:1.5}
 .passport-head .passport-goal{font-size:11px;font-weight:650;margin-top:5px;color:#5b5045}
 @media(max-width:520px){.passport-head{min-height:215px}.passport-head img{width:145px}}
+
+/* V32: approved principal greeting page only. */
+.greeting-head{position:relative;overflow:hidden;box-shadow:none;padding:22px 24px 19px;margin-bottom:16px;background:#fff4db;isolation:isolate}
+.greeting-head:after{content:'';position:absolute;right:-28px;top:-38px;width:122px;height:122px;border-radius:50%;background:conic-gradient(#00a8a5 25%,transparent 0 50%,#00a8a5 0 75%,transparent 0) 0 0/18px 18px;opacity:.8;z-index:-1}
+.greeting-head .eyebrow{font-size:12px;letter-spacing:.055em}.greeting-head h1{font-size:clamp(24px,5vw,31px);margin:12px 0 16px;line-height:1.35}.greeting-head h1 small{font-size:11px;letter-spacing:.09em;font-weight:750;margin-top:6px}
+.greeting-head .greeting-quote{width:38px;height:38px;font-size:28px;margin-top:12px;line-height:1}
+.greeting-rainbow{display:flex;max-width:100%;height:6px;overflow:hidden;border-radius:2px}.greeting-rainbow i{flex:1}
+.greeting-panel{padding:clamp(19px,5vw,36px);background:#fffdf7;box-shadow:none;margin-bottom:18px;border:1.5px solid #191717;line-height:1.95;word-break:keep-all;overflow-wrap:break-word}
+#greetingMessage p{font-size:clamp(16px,3.8vw,17px);font-weight:400;color:#292521;line-height:1.95;margin:0 0 1.35em;white-space:pre-line;letter-spacing:-.015em}
+
+
+#greetingSignature{padding-top:22px;border-top:1px solid #e5d9c3;text-align:right;line-height:1.6;margin:28px 0 0;font-size:15px;font-weight:500}
+#greetingSignature b{font-size:19px;font-weight:800;margin-left:5px}
+@media(max-width:400px){.greeting-head{padding:18px}.greeting-panel{padding:19px}.greeting-head:after{width:95px;height:95px}}
+
