@@ -27,18 +27,29 @@ read();render();window.addEventListener('storage',e=>{if(e.key===KEY||e.key===nu
 function list(type){
  const parent=$('boothList');parent.replaceChildren();
  const items=P.filter(p=>p.type===type);
- if(type==='부스')items.sort((a,b)=>(a.id==='broadcast'?'방송부':a.name).localeCompare(b.id==='broadcast'?'방송부':b.name,'ko'));
+ const isBooth=type==='부스';
+ if(isBooth)items.sort((a,b)=>(a.id==='broadcast'?'방송부':a.name).localeCompare(b.id==='broadcast'?'방송부':b.name,'ko'));
  for(const p of items){
-  const d=el('details','program'),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);
-  const label=el('div','booth-program-label'),loc=el('div','booth-program-location');loc.append(inlineIcon('pin','booth-location-icon'),el('span','',p.location||'추후 공개'));
-  label.append(el('strong','',p.name),loc,el('small','booth-program-title',type==='뮤지컬'?p.time:p.title||'프로그램 추후 공개'));
+  const d=el('details',isBooth?'program booth-card':'program musical-card'),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);
+  const label=el('div','booth-program-label'),loc=el('div','booth-program-location');
+  // A confirmed musical title replaces the location in the summary only.
+  if(!isBooth&&p.title)loc.append(el('span','',p.title));
+  else loc.append(inlineIcon('pin','booth-location-icon'),el('span','',p.location||'추후 공개'));
+  label.append(el('strong','',p.name),loc);
+  if(!isBooth)label.append(el('small','booth-program-title',p.time||'추후 공개'));
   s.append(i,label);
   const detail=el('div','detail');
-  const lines=[`장소: ${p.location||'추후 공개'}`];
-  if(type==='부스'){lines.push(`체험 프로그램: ${p.title||'추후 공개'}`);if(p.time)lines.push(`시간: ${p.time}`);}
-  else{lines.push(`공연 시간: ${p.time||'추후 공개'}`,p.title?`작품명: ${p.title}`:'작품명 추후 공개');}
-  if(p.description)lines.push(p.description);
-  detail.textContent=lines.join('\n');d.append(s,detail);setupVisitCard(d,label,p);parent.append(d);
+  if(isBooth){
+   if(p.description)detail.append(el('p','booth-description',p.description));
+   detail.append(el('strong','booth-activity-heading','체험 프로그램'),el('p','booth-activity',p.title||'추후 공개'));
+   if(p.time)detail.append(el('p','booth-activity',`시간: ${p.time}`));
+  }else{
+   const lines=[`장소: ${p.location||'추후 공개'}`,`공연 시간: ${p.time||'추후 공개'}`];
+   if(!p.title)lines.push('작품명 추후 공개');
+   detail.append(el('div','musical-meta',lines.join('\n')));
+   if(p.description)detail.append(el('p','musical-description',p.description));
+  }
+  d.append(s,detail);setupVisitCard(d,label,p);parent.append(d);
  }
 }
 list('부스');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));list(b.dataset.tab);});

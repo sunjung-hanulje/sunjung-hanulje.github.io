@@ -133,3 +133,13 @@ details.program.program-visited{background:var(--visit-bg)}
 #greetingSignature b{font-size:19px;font-weight:800;margin-left:5px}
 @media(max-width:400px){.greeting-head{padding:18px}.greeting-panel{padding:19px}.greeting-head:after{width:95px;height:95px}}
 
+
+/* V35: 동아리 소개글 및 체험 프로그램 */
+#boothList .booth-card{box-shadow:none}
+#boothList .booth-card .booth-program-location{font-weight:400}
+#boothList .booth-card .detail{padding-top:16px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+#boothList .booth-card .detail p{margin:0;font-size:15px;line-height:1.65;text-align:left;font-weight:400}
+#boothList .booth-card .detail .booth-activity-heading{margin-top:14px;font-size:14px;text-align:left}
+#boothList .booth-card .detail .booth-activity{margin-top:3px;font-size:14px}
+#boothList .musical-card .detail,#stageList .detail,#stageList .stage-description{text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+#boothList .musical-card .musical-description{margin:12px 0 0;white-space:normal;text-align:left;font-weight:400}

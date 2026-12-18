@@ -20,27 +20,27 @@ window.FESTIVAL = {
   notice: ['동아리별 상세 소개글과 뮤지컬 작품명은 추후 공개됩니다.'],
   // 동아리 한마당 공연 소개: description에 소개글을 입력하세요. 밴드 소개는 아래 programs의 해당 팀 description을 수정하세요.
   stage: [
-    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:'한울제 오프닝 영상 상영'},
-    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:'개인 및 단체 보디빌딩 포징 공연'},
-    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:'대중음악에 맞춘 댄스 공연'},
-    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:'댄스 공연'},
-    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:'창작극 「너의 마음을 열고 싶어」 공연'}
+    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:"방송부가 준비한 특별한 영상과 함께 설렘 가득한 축제의 시작을 열어보세요!\n한울제 오프닝 영상 상영"},
+    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:"축제의 분위기를 뜨겁게 달아올려줄 건강체력 5꽉의 무대!\n개인 및 단체 보디빌딩 포징 공연"},
+    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:"대중음악에 맞춘 댄스 공연\n댄스 공연"},
+    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:"댄스 공연\nfashion, rude 등 댄스 공연"},
+    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:"다락에서만 관람할 수 있는 설레는 연극! 관객 여러분께 잊지 못할 즐거움을 선사할 다락만의 공연을 만나보세요.\n연극 공연"}
   ],
   programs: [
-    {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "철봉 밴드 걸기, 팔씨름, 악력·배근력 측정", "location": "1층 가우스실", "time": "", "description": ""},
-    {"id": "book", "name": "백합동인(교지편집부)", "type": "부스", "icon": "book", "color": "#F2C400", "code": "HANUL26-6826de16f344d5be3fbfb2c4", "title": "문학 퀴즈, 릴레이 소설, 응원 문구 작성", "location": "3층 1-5", "time": "", "description": ""},
-    {"id": "math", "name": "수식세움", "type": "부스", "icon": "calculator", "color": "#2459E8", "code": "HANUL26-a8a4e4a4a7af73768080dd8c", "title": "암산 및 수학적 사고력 미션 체험", "location": "1층 폐르마실", "time": "", "description": ""},
-    {"id": "art", "name": "아티움(미술부)", "type": "부스", "icon": "palette", "color": "#ED258C", "code": "HANUL26-04f4dbb04a9365124505b80a", "title": "페이스페인팅 및 캐리커처 체험", "location": "4층 1-12", "time": "", "description": ""},
-    {"id": "counsel", "name": "또래상담부", "type": "부스", "icon": "heart", "color": "#E83F55", "code": "HANUL26-4cd77c63e861523f8bf34955", "title": "타로카드 고민 상담 및 카페 운영", "location": "4층 2-7", "time": "", "description": ""},
-    {"id": "education", "name": "안다미로(교육봉사부)", "type": "부스", "icon": "cap", "color": "#9853D1", "code": "HANUL26-6349bec152e93c51cc328ac9", "title": "낚시 체험, 스티커 타투, 소통 라운지", "location": "4층 2-3 · 2-2", "time": "", "description": ""},
-    {"id": "broadcast", "name": "SJBC 방송부", "type": "부스", "icon": "mic", "color": "#079EBE", "code": "HANUL26-120403605846e975ba1fc6e0", "title": "방송 체험 부스", "location": "3층 1-3 · 1-2", "time": "", "description": ""},
-    {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "환경 보호 주제 사격 및 병뚜껑 컬링", "location": "4층 2-5", "time": "", "description": ""},
-    {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "인물 찾기 게임 및 교내 장소 사진 퀴즈", "location": "3층 1-7", "time": "", "description": ""},
-    {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "일본 전통 놀이, 유카타 착용, 소원 쓰기", "location": "3층 1-9", "time": "", "description": ""},
-    {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "「천체관측」, 「붉은 노을」 밴드 공연"},
-    {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "국내외 대중음악 및 연주곡 밴드 공연"},
+    {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "철봉 밴드 걸기, 팔씨름, 악력·배근력 측정", "location": "1층 가우스실", "time": "", "description": "밴드 걸기,덤벨 들기,팔씨름 등 여러가지 운동 챌린지로 뽑기권을 받아 건강도 챙기고 재미와 상품도 챙겨가세요"},
+    {"id": "book", "name": "백합동인(교지편집부)", "type": "부스", "icon": "book", "color": "#F2C400", "code": "HANUL26-6826de16f344d5be3fbfb2c4", "title": "문학 책 제목 맞추기를 비롯한 여러 미니게임, 너굴상점(쿠키 등 간식)", "location": "3층 1-5", "time": "", "description": "모여봐요 백합의 숲! 미니게임부터 맛있는 간식까지! 즐거움이 가득한 너굴상점에 놀러와구리~"},
+    {"id": "math", "name": "수식세움", "type": "부스", "icon": "calculator", "color": "#2459E8", "code": "HANUL26-a8a4e4a4a7af73768080dd8c", "title": "원 그리기, 도형깨기, 배틀쉽, 길거리 수학 챌린지", "location": "1층 폐르마실", "time": "", "description": "수학으로 즐기는 특별한 한 판! 다양한 수학 미니게임에 도전해서 당신의 센스와 실력을 보여주세요!"},
+    {"id": "art", "name": "아티움(미술부)", "type": "부스", "icon": "palette", "color": "#ED258C", "code": "HANUL26-04f4dbb04a9365124505b80a", "title": "페이스페인팅, 선착순 캐리커쳐, 뽑기, 포토존, 픽셀아트", "location": "4층 1-12", "time": "", "description": "페이스페인팅, 캐리커쳐, 뽑기까지! 먼작귀와 함께 한울제를 즐겨보세요!"},
+    {"id": "counsel", "name": "또래상담부", "type": "부스", "icon": "heart", "color": "#E83F55", "code": "HANUL26-4cd77c63e861523f8bf34955", "title": "타로, 카페( 음료수, 핫초코 ..등)", "location": "4층 2-7", "time": "", "description": "타로와 함께 즐기는 카페! 타로카페 부스에 오셔서 쉬다가세요!"},
+    {"id": "education", "name": "안다미로(교육봉사부)", "type": "부스", "icon": "cap", "color": "#9853D1", "code": "HANUL26-6349bec152e93c51cc328ac9", "title": "장난감 낚시 체험, 음악 감상, 타투스티커, 음료 및 간식", "location": "4층 2-3 · 2-2", "time": "", "description": "즐거움이 가득한 낚시카페와 편하게 쉴 수 있는 라운지로 놀러오세요!"},
+    {"id": "broadcast", "name": "SJBC 방송부", "type": "부스", "icon": "mic", "color": "#079EBE", "code": "HANUL26-120403605846e975ba1fc6e0", "title": "방송 체험 부스", "location": "3층 1-3 · 1-2", "time": "", "description": "달콤한 메이드카페부터 신나는 노래방까지! 방송부에서 준비한 특별한 공간에서 잊지 못할 추억을 만들어 보세요!"},
+    {"id": "earth", "name": "성화부", "type": "부스", "icon": "globe", "color": "#75A900", "code": "HANUL26-bc16d8b4e6c5f09e8db40df4", "title": "환경 인간 룰렛,너프건 사격 등 액티비티 활동", "location": "4층 2-5", "time": "", "description": "지구를 위협하는 환경 빌런을 너프건으로 명중시키고, 푸른 지구를 지키는 영웅이 되어보세요"},
+    {"id": "photo", "name": "사진부", "type": "부스", "icon": "camera", "color": "#F47B20", "code": "HANUL26-13835baf3bf024c985735984", "title": "게임 멧챠 카멜레온 체험(숨바꼭질), 학교 장소 맞추기 스피드퀴즈", "location": "3층 1-7", "time": "", "description": "직접 게임속으로 들어가 카멜레온들을 숨기고 찾아봐요! 학교의 장소를 맞춰볼 수도 있답니다!!"},
+    {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "일본 인물 퀴즈, 탄자쿠 체험(소원 쓰기), 오미쿠지 체험(운세 뽑기), 유카타 체험, 포토존 촬영, 이치방쿠지(상품 뽑기)", "location": "3층 1-9", "time": "", "description": "일본과 관련된 퀴즈도 풀고 다양한 일본 축제 문화를 즐겨보세요!"},
+    {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "한일 양국에서 사랑받는 두 대표곡의 매력을 유학생 밴드부만의 색깔로 여러분께 들려드리겠습니다!\n히로인, DANCE DANCE 등 밴드 공연"},
+    {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "역대 라인업 중 최강 데이식스 오아시스 기간테스 레츠고!! 많이 보러 와주세요\n잔혹한 천사의 테제, 고백, 뜨거운 안녕 등 밴드 공연"},
     {"id": "musical1", "name": "뮤지컬 ① (1학년 12반)", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "충정회관 예감실", "time": "13:10 – 13:25", "description": ""},
     {"id": "musical2", "name": "뮤지컬 ② (1학년 13반)", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "충정회관 예감실", "time": "13:35 – 13:50", "description": ""},
-    {"id": "musical3", "name": "뮤지컬 ③ (1학년 8반)", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "", "location": "충정회관 예감실", "time": "14:00 – 14:15", "description": ""}
+    {"id": "musical3", "name": "뮤지컬 ③ (1학년 8반)", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "환승연애", "location": "충정회관 예감실", "time": "14:00 – 14:15", "description": "사랑은 타이밍이라고 하죠. 하지만 타이밍을 놓친 사랑도 다시 시작될 수 있을까요? 헤어진 연인과 새로운 인연 사이에서 흔들리는 마음! 과연 이들의 최종 선택은 어떻게 될까요? 지금부터 예측할 수 없는 사랑의 이야기, 환승연애를 시작하겠습니다!"}
   ]
 };
