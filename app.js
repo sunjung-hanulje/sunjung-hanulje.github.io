@@ -30,13 +30,20 @@ function list(type){
  const isBooth=type==='부스';
  if(isBooth)items.sort((a,b)=>(a.id==='broadcast'?'방송부':a.name).localeCompare(b.id==='broadcast'?'방송부':b.name,'ko'));
  for(const p of items){
-  const d=el('details',isBooth?'program booth-card':'program musical-card'),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);
+  const musicalName=!isBooth&&p.title?p.name.match(/^(.+?)\s*\(([^()]+)\)$/):null;
+  const d=el('details',isBooth?'program booth-card':'program musical-card'+(musicalName?' titled-musical':'')),s=el('summary'),i=el('div','icon-box');d.dataset.programId=p.id;i.style.setProperty('--color',p.color);i.innerHTML=icon(p.icon);
   const label=el('div','booth-program-label'),loc=el('div','booth-program-location');
-  // A confirmed musical title replaces the location in the summary only.
-  if(!isBooth&&p.title)loc.append(el('span','',p.title));
-  else loc.append(inlineIcon('pin','booth-location-icon'),el('span','',p.location||'추후 공개'));
-  label.append(el('strong','',p.name),loc);
-  if(!isBooth)label.append(el('small','booth-program-title',p.time||'추후 공개'));
+  if(musicalName){
+   const heading=el('div','musical-heading');
+   heading.append(el('strong','',musicalName[1]),el('span','musical-work-title',` <${p.title}>`));
+   loc.append(el('span','',musicalName[2]));
+   label.append(heading,loc,el('small','booth-program-title',(p.time||'추후 공개').replace(/\s*[–—]\s*/g,' ~ ')));
+  }else{
+   if(!isBooth&&p.title)loc.append(el('span','',p.title));
+   else loc.append(inlineIcon('pin','booth-location-icon'),el('span','',p.location||'추후 공개'));
+   label.append(el('strong','',p.name),loc);
+   if(!isBooth)label.append(el('small','booth-program-title',p.time||'추후 공개'));
+  }
   s.append(i,label);
   const detail=el('div','detail');
   if(isBooth){
@@ -44,9 +51,11 @@ function list(type){
    detail.append(el('strong','booth-activity-heading','체험 프로그램'),el('p','booth-activity',p.title||'추후 공개'));
    if(p.time)detail.append(el('p','booth-activity',`시간: ${p.time}`));
   }else{
-   const lines=[`장소: ${p.location||'추후 공개'}`,`공연 시간: ${p.time||'추후 공개'}`];
-   if(!p.title)lines.push('작품명 추후 공개');
-   detail.append(el('div','musical-meta',lines.join('\n')));
+   if(!musicalName){
+    const lines=[`장소: ${p.location||'추후 공개'}`,`공연 시간: ${p.time||'추후 공개'}`];
+    if(!p.title)lines.push('작품명 추후 공개');
+    detail.append(el('div','musical-meta',lines.join('\n')));
+   }
    if(p.description)detail.append(el('p','musical-description',p.description));
   }
   d.append(s,detail);setupVisitCard(d,label,p);parent.append(d);

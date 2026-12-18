@@ -143,3 +143,10 @@ details.program.program-visited{background:var(--visit-bg)}
 #boothList .booth-card .detail .booth-activity{margin-top:3px;font-size:14px}
 #boothList .musical-card .detail,#stageList .detail,#stageList .stage-description{text-align:left;word-break:keep-all;overflow-wrap:anywhere}
 #boothList .musical-card .musical-description{margin:12px 0 0;white-space:normal;text-align:left;font-weight:400}
+
+/* V36: 작품명이 확정된 뮤지컬의 제목, 학반, 공연 시간 및 소개 */
+#boothList .titled-musical .musical-heading{line-height:1.4;overflow-wrap:anywhere}
+#boothList .titled-musical .musical-heading strong{display:inline}
+#boothList .titled-musical .musical-work-title{font-weight:400}
+#boothList .titled-musical .booth-program-location{font-weight:400}
+#boothList .titled-musical .musical-description{margin:0;text-align:left}
