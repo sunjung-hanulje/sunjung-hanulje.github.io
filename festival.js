@@ -24,6 +24,7 @@ window.FESTIVAL = {
     {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:"축제의 분위기를 뜨겁게 달아올려줄 건강체력 5꽉의 무대!", activity:"보디빌딩 포징 공연"},
     {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:"음악도 춤도 삐딱하게! 저희만의 강렬하고 에너지 넘치는 락킹 무대로 여러분의 시선을 사로잡겠습니다!", activity:"락킹 댄스 공연", stageName:"Axis Girls (유학생 댄스부)"},
     {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:"N초 만에 시선 집중! S급 퍼포먼스! 공연 끝나고 나면 기억나는 건 NS뿐일지도? NS의 무대를 기대해 주세요!", activity:"fashion, rude 등 댄스 공연"},
+    {"name": "복면가왕", "genre": "학생회 이벤트", "icon": "mic", "color": "#FFD42A", "description": "2026 선정의 가왕은 과연 누구?!", "activity": "학생회 이벤트"},
     {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:"다락에서만 관람할 수 있는 설레는 연극! 관객 여러분께 잊지 못할 즐거움을 선사할 다락만의 공연을 만나보세요.", activity:"창작극 '그럼에도 불구하고' 공연"}
   ],
   programs: [
