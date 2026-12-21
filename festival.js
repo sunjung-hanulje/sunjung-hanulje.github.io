@@ -20,11 +20,11 @@ window.FESTIVAL = {
   notice: ['동아리별 상세 소개글과 뮤지컬 작품명은 추후 공개됩니다.'],
   // 동아리 한마당 및 밴드 공연 소개: description은 소개글, activity는 카드 상단의 공연 내용, stageName은 대강당 안내에만 표시할 이름.
   stage: [
-    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:"방송부가 준비한 특별한 영상과 함께 설렘 가득한 축제의 시작을 열어보세요!", activity:"한울제 오프닝 영상 상영"},
-    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:"축제의 분위기를 뜨겁게 달아올려줄 건강체력 5꽉의 무대!", activity:"개인 및 단체 보디빌딩 포징 공연"},
-    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:"대중음악에 맞춘 댄스 공연", activity:"댄스 공연", stageName:"Axis Girls (유학생 댄스부)"},
-    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:"댄스 공연", activity:"fashion, rude 등 댄스 공연"},
-    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:"다락에서만 관람할 수 있는 설레는 연극! 관객 여러분께 잊지 못할 즐거움을 선사할 다락만의 공연을 만나보세요.", activity:"연극 공연"}
+    {name:'방송부 SJBC', genre:'영상', icon:'video', color:'#74AEFF', description:"방송부가 준비한 특별한 영상과 함께 설렘 가득한 축제의 시작을 열어보세요!", activity:"오프닝 영상 상영"},
+    {name:'건강체력 5꽉', genre:'보디빌딩 포징', icon:'dumbbell', color:'#FF9845', description:"축제의 분위기를 뜨겁게 달아올려줄 건강체력 5꽉의 무대!", activity:"보디빌딩 포징 공연"},
+    {name:'Axis Girls', genre:'유학생 댄스부', icon:'footprints', color:'#FF8BC1', description:"음악도 춤도 삐딱하게! 저희만의 강렬하고 에너지 넘치는 락킹 무대로 여러분의 시선을 사로잡겠습니다!", activity:"락킹 댄스 공연", stageName:"Axis Girls (유학생 댄스부)"},
+    {name:'NS', genre:'댄스', icon:'music', color:'#B98AF2', description:"N초 만에 시선 집중! S급 퍼포먼스! 공연 끝나고 나면 기억나는 건 NS뿐일지도? NS의 무대를 기대해 주세요!", activity:"fashion, rude 등 댄스 공연"},
+    {name:'다락', genre:'연극', icon:'drama', color:'#BDE84A', description:"다락에서만 관람할 수 있는 설레는 연극! 관객 여러분께 잊지 못할 즐거움을 선사할 다락만의 공연을 만나보세요.", activity:"창작극 '그럼에도 불구하고' 공연"}
   ],
   programs: [
     {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "철봉 밴드 걸기, 팔씨름, 악력·배근력 측정", "location": "1층 가우스실", "time": "", "description": "밴드 걸기,덤벨 들기,팔씨름 등 여러가지 운동 챌린지로 뽑기권을 받아 건강도 챙기고 재미와 상품도 챙겨가세요"},
@@ -39,7 +39,7 @@ window.FESTIVAL = {
     {"id": "japan", "name": "아오하루(일본문화탐구)", "type": "부스", "icon": "あ", "color": "#00A8A5", "code": "HANUL26-b6f9fe25db0536ba7bb98bb3", "title": "일본 인물 퀴즈, 탄자쿠 체험(소원 쓰기), 오미쿠지 체험(운세 뽑기), 유카타 체험, 포토존 촬영, 이치방쿠지(상품 뽑기)", "location": "3층 1-9", "time": "", "description": "일본과 관련된 퀴즈도 풀고 다양한 일본 축제 문화를 즐겨보세요!"},
     {"id": "internationalband", "name": "Holy Riders", "type": "공연", "icon": "music", "color": "#2459E8", "code": "HANUL26-b0b968e5709fd887f1026cf1", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "한일 양국에서 사랑받는 두 대표곡의 매력을 유학생 밴드부만의 색깔로 여러분께 들려드리겠습니다!", "activity": "히로인, DANCE DANCE 등 밴드 공연", "stageName": "Holy Riders (유학생 밴드부)"},
     {"id": "band", "name": "기간테스(밴드부)", "type": "공연", "icon": "guitar", "color": "#E83F55", "code": "HANUL26-28ca7c4c0a944f4f3e4a7c49", "title": "", "location": "대강당", "time": "11:10 – 12:00", "description": "역대 라인업 중 최강 데이식스 오아시스 기간테스 레츠고!! 많이 보러 와주세요", "activity": "잔혹한 천사의 테제, 고백, 뜨거운 안녕 등 밴드 공연"},
-    {"id": "musical1", "name": "뮤지컬 ① (1학년 12반)", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "", "location": "충정회관 예감실", "time": "13:10 – 13:25", "description": ""},
+    {"id": "musical1", "name": "뮤지컬 ① (1학년 12반)", "type": "뮤지컬", "icon": "drama", "color": "#9853D1", "code": "HANUL26-ef7280784ee0a4bac8bf951f", "title": "멈춘 초침", "location": "충정회관 예감실", "time": "13:10 – 13:25", "description": "아픈 역사로 인한 갈등 속에서 주인공은 의미 있는 깨달음을 얻을 수 있을까요? 12반의 친구들이 선보이는 재미있고 감동적인 이야기, '멈춘 초침'을 만나 보세요!"},
     {"id": "musical2", "name": "뮤지컬 ② (1학년 13반)", "type": "뮤지컬", "icon": "drama", "color": "#ED258C", "code": "HANUL26-fecb105390e3206f628955f6", "title": "", "location": "충정회관 예감실", "time": "13:35 – 13:50", "description": ""},
     {"id": "musical3", "name": "뮤지컬 ③ (1학년 8반)", "type": "뮤지컬", "icon": "drama", "color": "#2459E8", "code": "HANUL26-593bef68d1a3c2b0b2f93825", "title": "환승연애", "location": "충정회관 예감실", "time": "14:00 – 14:15", "description": "사랑은 타이밍이라고 하죠. 하지만 타이밍을 놓친 사랑도 다시 시작될 수 있을까요? 헤어진 연인과 새로운 인연 사이에서 흔들리는 마음! 과연 이들의 최종 선택은 어떻게 될까요? 지금부터 예측할 수 없는 사랑의 이야기, 환승연애를 시작하겠습니다!"}
   ]
