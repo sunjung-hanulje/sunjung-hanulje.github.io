@@ -158,7 +158,7 @@ function mapRoom(room,compact){
  const [label,width,id,name,kind]=room;
  const cell=compact||!id?el('div','map-room'):mapButton('map-room');
  cell.classList.add(id?'map-active':kind==='facility'?'map-facility':kind==='entry'?'map-entry':'map-normal');
- if(id){cell.dataset.mapStamp=id;const rooms=el('div','map-room-label');for(const part of label.split(' / '))rooms.append(el('span','',part));cell.append(rooms,el('strong','map-room-name',name));const check=el('span','map-check','✓');check.hidden=true;cell.append(check);
+ if(id){cell.dataset.mapStamp=id;const rooms=el('div','map-room-label');for(const part of label.split(' / '))rooms.append(el('span','',part));cell.append(rooms,el('span','room-tag','부스'),el('strong','map-room-name',name));const check=el('span','map-check','✓');check.hidden=true;cell.append(check);
  if(!compact){cell.setAttribute('aria-label',`${label} ${name} 소개 보기`);cell.onclick=()=>openMapBooth(id);}}
  else if(label){cell.append(el('span','map-room-plain',label));if(width<50)cell.classList.add('map-room-narrow');}
  return cell;
@@ -172,14 +172,19 @@ function initFestivalMap(){
  mainTab.setAttribute('aria-controls',main.id);hallTab.setAttribute('aria-controls',hall.id);
  function selectBuilding(isMain){main.hidden=!isMain;hall.hidden=isMain;mainTab.setAttribute('aria-pressed',String(isMain));hallTab.setAttribute('aria-pressed',String(!isMain));}
  mainTab.onclick=()=>selectBuilding(true);hallTab.onclick=()=>selectBuilding(false);buildings.append(mainTab,hallTab);root.append(buildings,main,hall);
- const legend=el('div','map-legend');for(const [cls,label] of [['map-active','운영 부스'],['map-normal','일반 교실'],['map-facility','교내 시설'],['map-visited','방문 완료']]){const item=el('span','map-legend-item'),sw=el('i',cls);sw.setAttribute('aria-hidden','true');item.append(sw,el('span','',label));legend.append(item);}
+ const legend=el('div','map-legend');for(const [cls,label] of [['map-normal','일반 교실'],['map-facility','교내 시설'],['map-visited','방문 완료']]){const item=el('span','map-legend-item'),sw=el('i',cls);sw.setAttribute('aria-hidden','true');item.append(sw,el('span','',label));legend.append(item);}
  const overview=el('div','map-panel');overview.append(el('h2','','본관 전체 배치도'),legend);
  const overviewScroll=el('div','map-scroll');overviewScroll.tabIndex=0;overviewScroll.setAttribute('aria-label','본관 전체 배치도 좌우 스크롤');const building=el('div','map-building');building.append(el('div','map-building-title','SUNJUNG HIGH SCHOOL'));
  const tabs=el('div','map-floor-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','층 선택');const list=el('div','map-floor-list');let current='1';
  function selectFloor(f){current=f;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===f)));building.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===f)));list.replaceChildren();const active=floors[f].filter(r=>r[2]);list.append(el('h2','',`${f}층 전시·체험 부스`));
  for(const r of active){const p=P.find(x=>x.id===r[2]);const b=mapButton('map-booth-card');b.dataset.mapStamp=p.id;const i=el('span','map-booth-icon');i.style.background=p.color;i.innerHTML=icon(p.icon);const text=el('span','map-booth-text');text.append(el('strong','',p.name),el('small','map-visit-status','미방문'));const loc=el('span','map-booth-location',r[0].replace(' / ',' · '));b.append(i,text,loc,el('span','map-booth-arrow','›'));b.onclick=()=>openMapBooth(p.id);list.append(b);}
  updateMapStamps();}
- for(const f of [...order].reverse()){const b=mapButton('map-overview-floor');b.dataset.floor=f;b.setAttribute('aria-label',`${f}층 전시·체험 부스 보기`);const label=el('span','map-floor-label',`${f}F`);b.append(label,mapRoomRow(floors[f],true));b.onclick=()=>{selectFloor(f);tabs.scrollIntoView({block:'start'});};building.append(b);}
+ for(const f of ['4','3','2','1']){
+ if(f==='2'){
+  const row=el('div','map-overview-floor');
+  row.append(el('span','map-floor-label','2F'),mapRoomRow(floors[f],true));building.append(row);continue;
+ }
+ const b=mapButton('map-overview-floor');b.dataset.floor=f;b.setAttribute('aria-label',`${f}층 전시·체험 부스 보기`);const label=el('span','map-floor-label',`${f}F`);b.append(label,mapRoomRow(floors[f],true));b.onclick=()=>{selectFloor(f);tabs.scrollIntoView({block:'start'});};building.append(b);}
  overviewScroll.append(building);overview.append(overviewScroll,el('p','map-scroll-hint','↔ 작은 화면에서는 좌우로 밀어 확인하세요.'));main.append(overview,el('h2','map-select-title','층별 전시·체험 부스'));
  for(const f of order){const b=mapButton('map-floor-tab');b.dataset.floor=f;b.append(el('strong','',`${f}F`),el('span','',`${f}층`));b.onclick=()=>selectFloor(f);tabs.append(b);}
  main.append(tabs,list);
@@ -334,3 +339,11 @@ $('saveForm').onsubmit=async e=>{e.preventDefault();const s=$('student').value.t
     });
   }
 })();
+
+const roomTabs=document.querySelectorAll('.room-tabs button');
+for(const tab of roomTabs)tab.onclick=()=>{
+ for(const option of roomTabs){
+  option.setAttribute('aria-pressed',String(tab===option));
+  $(option.getAttribute('aria-controls')).hidden=tab!==option;
+ }
+};

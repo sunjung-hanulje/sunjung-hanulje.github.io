@@ -13,9 +13,10 @@ window.FESTIVAL = {
     stageOrder:[{name:'방송부 영상 상영'},{name:'교장선생님 개최사',grade1Only:true},{name:'건강체력 5꽉 (포징)'},{name:'Axis Girls (댄스)'},{name:'NS (댄스)'},{name:'학생회 이벤트',event:true},{name:'다락 (연극)'}]
   },
   mapFloors: {
-    "4": [["1-11", 76], ["1-12", 78, "art", "아티움"], ["2-8", 77], ["2-7", 82, "counsel", "또래상담부"], ["2-6", 83], ["2-5", 81, "earth", "성화부"], ["2-4", 82], ["2-3 / 2-2", 181, "education", "안다미로"], ["2-1", 90]],
+    "4": [["1-12", 76], ["1-13", 78, "art", "아티움"], ["2-8", 77], ["2-7", 82, "counsel", "또래상담부"], ["2-6", 83], ["2-5", 81, "earth", "성화부"], ["2-4", 82], ["2-3 / 2-2", 181, "education", "안다미로"], ["2-1", 90]],
     "3": [["1-10", 76], ["1-9", 78, "japan", "아오하루"], ["1-8", 77], ["1-7", 82, "photo", "사진부"], ["1-6", 83], ["1-5", 81, "book", "백합동인"], ["1-4", 82], ["1-3 / 1-2", 181, "broadcast", "방송부 SJBC"], ["1-1", 90]],
-    "1": [["", 76], ["보건실", 78, null, null, "facility"], ["교장실", 77, null, null, "facility"], ["행정실", 82, null, null, "facility"], ["중앙현관", 164, null, null, "entry"], ["행정실", 39, null, null, "facility"], ["방송실", 43, null, null, "facility"], ["가우스실", 90, "fitness", "건강체력 5꽉"], ["폐르마실", 91, "math", "수식세움"], ["갈로아실", 90]]
+    "2": [["1-11",76],["정보화2실",78],["스터디룸",77,null,null,"facility"],["제1교무실",336,null,null,"facility"],["회의실",140,null,null,"facility"],["안전생활지도부",180,null,null,"facility"]],
+    "1": [["", 76], ["보건실", 78, null, null, "facility"], ["교장실", 77, null, null, "facility"], ["행정실", 82, null, null, "facility"], ["중앙현관", 164, null, null, "entry"], ["행정실", 39, null, null, "facility"], ["방송실", 43, null, null, "facility"], ["가우스실", 90, "fitness", "건강체력 5꽉"], ["페르마실", 91], ["갈로아실", 90, "math", "수식세움"]]
   }, // 본관 교실 배열: 방 이름, 폭, 프로그램 ID, 지도 표시명, 시설 유형
   notice: ['동아리별 상세 소개글과 뮤지컬 작품명은 추후 공개됩니다.'],
   // 동아리 한마당 및 밴드 공연 소개: description은 소개글, activity는 카드 상단의 공연 내용, stageName은 대강당 안내에만 표시할 이름.
@@ -30,8 +31,8 @@ window.FESTIVAL = {
   programs: [
     {"id": "fitness", "name": "건강체력 5꽉", "type": "부스", "icon": "dumbbell", "color": "#F47B20", "code": "HANUL26-50f25691d3c157e395781dd7", "title": "철봉 밴드 걸기, 팔씨름, 악력·배근력 측정", "location": "1층 가우스실", "time": "", "description": "밴드 걸기,덤벨 들기,팔씨름 등 여러가지 운동 챌린지로 뽑기권을 받아 건강도 챙기고 재미와 상품도 챙겨가세요"},
     {"id": "book", "name": "백합동인(교지편집부)", "type": "부스", "icon": "book", "color": "#F2C400", "code": "HANUL26-6826de16f344d5be3fbfb2c4", "title": "문학 책 제목 맞추기를 비롯한 여러 미니게임, 너굴상점(쿠키 등 간식)", "location": "3층 1-5", "time": "", "description": "모여봐요 백합의 숲! 미니게임부터 맛있는 간식까지! 즐거움이 가득한 너굴상점에 놀러와구리~"},
-    {"id": "math", "name": "수식세움", "type": "부스", "icon": "calculator", "color": "#2459E8", "code": "HANUL26-a8a4e4a4a7af73768080dd8c", "title": "원 그리기, 도형깨기, 배틀쉽, 길거리 수학 챌린지", "location": "1층 폐르마실", "time": "", "description": "수학으로 즐기는 특별한 한 판! 다양한 수학 미니게임에 도전해서 당신의 센스와 실력을 보여주세요!"},
-    {"id": "art", "name": "아티움(미술부)", "type": "부스", "icon": "palette", "color": "#ED258C", "code": "HANUL26-04f4dbb04a9365124505b80a", "title": "페이스페인팅, 선착순 캐리커쳐, 뽑기, 포토존, 픽셀아트", "location": "4층 1-12", "time": "", "description": "페이스페인팅, 캐리커쳐, 뽑기까지! 먼작귀와 함께 한울제를 즐겨보세요!"},
+    {"id": "math", "name": "수식세움", "type": "부스", "icon": "calculator", "color": "#2459E8", "code": "HANUL26-a8a4e4a4a7af73768080dd8c", "title": "원 그리기, 도형깨기, 배틀쉽, 길거리 수학 챌린지", "location": "1층 갈로아실", "time": "", "description": "수학으로 즐기는 특별한 한 판! 다양한 수학 미니게임에 도전해서 당신의 센스와 실력을 보여주세요!"},
+    {"id": "art", "name": "아티움(미술부)", "type": "부스", "icon": "palette", "color": "#ED258C", "code": "HANUL26-04f4dbb04a9365124505b80a", "title": "페이스페인팅, 선착순 캐리커쳐, 뽑기, 포토존, 픽셀아트", "location": "4층 1-13", "time": "", "description": "페이스페인팅, 캐리커쳐, 뽑기까지! 먼작귀와 함께 한울제를 즐겨보세요!"},
     {"id": "counsel", "name": "또래상담부", "type": "부스", "icon": "heart", "color": "#E83F55", "code": "HANUL26-4cd77c63e861523f8bf34955", "title": "타로, 카페( 음료수, 핫초코 ..등)", "location": "4층 2-7", "time": "", "description": "타로와 함께 즐기는 카페! 타로카페 부스에 오셔서 쉬다가세요!"},
     {"id": "education", "name": "안다미로(교육봉사부)", "type": "부스", "icon": "cap", "color": "#9853D1", "code": "HANUL26-6349bec152e93c51cc328ac9", "title": "장난감 낚시 체험, 음악 감상, 타투스티커, 음료 및 간식", "location": "4층 2-3 · 2-2", "time": "", "description": "즐거움이 가득한 낚시카페와 편하게 쉴 수 있는 라운지로 놀러오세요!"},
     {"id": "broadcast", "name": "SJBC 방송부", "type": "부스", "icon": "mic", "color": "#079EBE", "code": "HANUL26-120403605846e975ba1fc6e0", "title": "방송 체험 부스", "location": "3층 1-3 · 1-2", "time": "", "description": "달콤한 메이드카페부터 신나는 노래방까지! 방송부에서 준비한 특별한 공간에서 잊지 못할 추억을 만들어 보세요!"},
