@@ -229,3 +229,86 @@ $('saveForm').onsubmit=async e=>{e.preventDefault();const s=$('student').value.t
    try{if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}catch{dialog.setAttribute('open','');}
  }
 })();
+
+// V41: one-time confetti on the initial home page (no layout delay).
+(function(){
+  'use strict';
+  const DURATION=2.55;
+  const PALETTE=['#ED258C','#FFD42A','#00A8A5','#2459E8','#F47B20','#9853D1','#BDE84A'];
+  let canvas=null,frame=0;
+  function stop(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;
+    if(canvas)canvas.remove();
+    canvas=null;
+  }
+  function play(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const home=document.getElementById('home');
+    if(!home || home.hidden)return;
+    stop();
+    const w=window.innerWidth,h=window.innerHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+    const banner=home.querySelector('.hero').getBoundingClientRect();
+    const y=Math.min(h*.56,Math.max(h*.28,banner.bottom-12));
+    canvas=document.createElement('canvas');
+    canvas.className='hanulje-opening-confetti';
+    canvas.setAttribute('aria-hidden','true');
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    document.body.append(canvas);
+    const ctx=canvas.getContext('2d');
+    if(!ctx){stop();return;}
+    ctx.scale(dpr,dpr);
+    const pieces=[];
+    const speed=Math.min(w,600);
+    for(let side=0;side<2;side++){
+      for(let i=0;i<46;i++){
+        const r=Math.random;
+        pieces.push({
+          x:side? w+7:-7, y:y+(r()-.5)*20, dir:side?-1:1,
+          vx:speed*(.45+r()*.86), vy:190+r()*330,
+          drift:13+r()*30, phase:r()*Math.PI*2, spin:(r()-.5)*13,
+          flip:4+r()*7, angle:r()*Math.PI*2,
+          pw:5+r()*6,ph:8+r()*9,delay:r()*.14,
+          color:PALETTE[Math.floor(r()*PALETTE.length)]
+        });
+      }
+    }
+    let start=null;
+    function draw(now){
+      if(start===null)start=now;
+      const elapsed=(now-start)/1000;
+      if(elapsed>=DURATION||home.hidden){stop();return;}
+      ctx.clearRect(0,0,w,h);
+      for(const p of pieces){
+        const t=elapsed-p.delay;if(t<0)continue;
+        const x=p.x+p.dir*p.vx*(1-Math.exp(-.85*t))/.85+p.drift*Math.sin(4.4*t+p.phase)*Math.min(1,t);
+        const yy=p.y-p.vy*(1-Math.exp(-.45*t))/.45+170*t*t;
+        const flip=Math.cos(p.phase+p.flip*t);
+        const alpha=Math.max(0,Math.min(1,(DURATION-elapsed)/.62));
+        if(x< -25||x>w+25||yy< -25||yy>h+25)continue;
+        ctx.save();
+        ctx.translate(x,yy);ctx.rotate(p.angle+p.spin*t);
+        ctx.scale(Math.max(.18,Math.abs(flip)),1);
+        ctx.globalAlpha=alpha*.95;
+        ctx.fillStyle=p.color;
+        ctx.fillRect(-p.pw/2,-p.ph/2,p.pw,p.ph);
+        if(flip<0){
+          ctx.globalAlpha=alpha*.2;ctx.fillStyle='#ffffff';
+          ctx.fillRect(-p.pw/2,-p.ph/2,p.pw,p.ph);
+        }
+        ctx.restore();
+      }
+      frame=requestAnimationFrame(draw);
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  window.addEventListener('pagehide',stop);
+  window.addEventListener('resize',stop);
+  window.addEventListener('hashchange',()=>{if(document.getElementById('home').hidden)stop()});
+  // Start once, after the first paint; returning from a menu does not replay.
+  if(!document.getElementById('home').hidden){
+    frame=requestAnimationFrame(()=>{
+      frame=requestAnimationFrame(()=>{frame=0;play();});
+    });
+  }
+})();

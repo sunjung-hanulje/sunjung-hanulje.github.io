@@ -150,3 +150,6 @@ details.program.program-visited{background:var(--visit-bg)}
 #boothList .titled-musical .musical-work-title{font-weight:400}
 #boothList .titled-musical .booth-program-location{font-weight:400}
 #boothList .titled-musical .musical-description{margin:0;text-align:left}
+
+/* V41: click-through canvas for the opening confetti. */
+.hanulje-opening-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100;display:block}
